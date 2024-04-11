@@ -4,22 +4,22 @@ Welcome to the JS wiki!
 
 ### Table of Contents - Node JS
 
-| No. | Questions                                                                                                             |
-| --- | --------------------------------------------------------------------------------------------------------------------- |
-|     | **JavaScript**                                                                                                        |
-| 1   | [JS Closures](#1-js-closures)                                                                                         |
-| 2   | [Closures Versus Classes](#2-closures-versus-classes)                                                                 |
-| 3   | [Event listeners and callbacks using closure](#3-event-listeners-and-callbacks-using-closure)                         |
-| 4   | [Memoization](#4-memoization)                                                                                         |
-| 5   | [Use of Closure in Promises and asynchronous programming](#5-use-of-closure-in-promises-and-asynchronous-programming) |
-| 6   | [Closure for Partial application and currying](#6-closure-for-partial-application-and-currying)                       |
-| 7   | [globalThis and global difference in JS node.js](#7-globalthis-and-global-difference-in-js-nodejs)                    |
-| 8   | [call, bind, and apply](#8-call-bind-and-apply)                                                                       |
-| 9   | [Generator Functions](#9-generator-functions)                                                                         |
-| 10  | [Function Hoisting](#10-factory-or-higher-order-functions)                                                            |
-| 11  | [3 major differences between arrow syntax and function syntax.](#10-factory-or-higher-order-functions)                |
-| 12  | [Rest Arguments](#10-factory-or-higher-order-functions)                                                               |
-| 13  | [factory functions](#10-factory-or-higher-order-functions)                                                            |
+| No. | Questions                                                                                                                 |
+| --- | ------------------------------------------------------------------------------------------------------------------------- |
+|     | **JavaScript**                                                                                                            |
+| 1   | [JS Closures](#1-js-closures)                                                                                             |
+| 2   | [Closures Versus Classes](#2-closures-versus-classes)                                                                     |
+| 3   | [Event listeners and callbacks using closure](#3-event-listeners-and-callbacks-using-closure)                             |
+| 4   | [Memoization](#4-memoization)                                                                                             |
+| 5   | [Use of Closure in Promises and asynchronous programming](#5-use-of-closure-in-promises-and-asynchronous-programming)     |
+| 6   | [Closure for Partial application and currying](#6-closure-for-partial-application-and-currying)                           |
+| 7   | [globalThis and global difference in JS node.js](#7-globalthis-and-global-difference-in-js-nodejs)                        |
+| 8   | [call, bind, and apply](#8-call-bind-and-apply)                                                                           |
+| 9   | [Generator Functions](#9-generator-functions)                                                                             |
+| 10  | [Function Hoisting](#10-function-hoisting)                                                                                |
+| 11  | [3 major differences between arrow syntax and function syntax.](#11-differences-between-arrow-syntax-and-function-syntax) |
+| 12  | [Rest Arguments](#12-rest-arguments)                                                                                      |
+| 13  | [factory functions](#13-factory-or-higher-order-functions)                                                                |
 
 ### 1. JS Closures
 
