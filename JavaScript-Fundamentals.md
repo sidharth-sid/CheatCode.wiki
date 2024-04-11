@@ -4,22 +4,22 @@ Welcome to the JS wiki!
 
 ### Table of Contents - Node JS
 
-| No. | Questions                                                                                   |
-| --- | ------------------------------------------------------------------------------------------- |
-|     | **JavaScript**                                                                              |
-| 1   | [JS Closures](#1.-js-closure)                                                               |
-| 2   | [Closures Versus Classes](#2.-closures-versus-classes)                                      |
-| 3   | [Event listeners and callbacks using closure](#event-listeners-and-callbacks-using-closure) |
-| 4   | [Memoization](#memoization)                                                                 |
-| 5   | [Use of Closure in Promises and asynchronous programming](#promise-closure)                 |
-| 6   | [Closure for Partial application and currying](#partial-closure)                            |
-| 7   | [globalThis and global difference in JS node.js](#global)                                   |
-| 8   | [call, bind, and apply](#apply)                                                             |
-| 9   | [Generator Functions](#generator)                                                           |
-| 10  | [Function Hoisting](#hoisting)                                                              |
-| 11  | [3 major differences between arrow syntax and function syntax.](#arrow-vs-function)         |
-| 12  | [Generator Functions](#generator)                                                           |
-| 13  | [factory functions](#factory)                                                               |
+| No. | Questions                                                                                                             |
+| --- | --------------------------------------------------------------------------------------------------------------------- |
+|     | **JavaScript**                                                                                                        |
+| 1   | [JS Closures](#1-js-closures)                                                                                         |
+| 2   | [Closures Versus Classes](#2-closures-versus-classes)                                                                 |
+| 3   | [Event listeners and callbacks using closure](#3-event-listeners-and-callbacks-using-closure)                         |
+| 4   | [Memoization](#4-memoization)                                                                                         |
+| 5   | [Use of Closure in Promises and asynchronous programming](#5-use-of-closure-in-promises-and-asynchronous-programming) |
+| 6   | [Closure for Partial application and currying](#6-closure-for-partial-application-and-currying)                       |
+| 7   | [globalThis and global difference in JS node.js](#7-globalthis-and-global-difference-in-js-nodejs)                    |
+| 8   | [call, bind, and apply](#8-call-bind-and-apply)                                                                       |
+| 9   | [Generator Functions](#9-generator-functions)                                                                         |
+| 10  | [Function Hoisting](#hoisting)                                                                                        |
+| 11  | [3 major differences between arrow syntax and function syntax.](#arrow-vs-function)                                   |
+| 12  |                                                                                                                       |
+| 13  | [factory functions](#factory)                                                                                         |
 
 ### 1. JS Closures
 
@@ -339,6 +339,40 @@ for (const user of userSearchIterator) {
 }
 ```
 
-### 10. Factory or Higher-Order Functions
+### 10. Function Hoisting
+
+JavaScript has a feature called hoisting where a function can sometimes be used before it is initialized. You can only do this if you declare functions with the function syntax.
+
+```javascript
+function createFunction() {
+  return f;
+  function f(a, b) {
+    const sum = a + b;
+    return sum;
+  }
+}
+const f = createFunction();
+console.log(f(3, 4)); // 7
+```
+
+### 11. Differences between arrow syntax and function syntax
+
+More minimalistic syntax. This is especially true for anonymous functions and single-line functions. For this reason, this way is generally preferred when passing short anonymous functions to other functions.
+No automatic hoisting. You are only allowed to use the function after it was declared. This is generally considered a good thing for readability.
+Can't be bound to this, super, and arguments or be used as a constructor. These are all complex topics in themselves but the basic takeaway should be that arrow functions are simpler in their feature set. You can read more about these differences here.
+
+### 12. Rest Arguments
+
+You can use rest syntax to access all the passed arguments as an array. This isn't necessary for this problem, but it will be a critical concept for many problems.
+
+```javascript
+function f(...args) {
+  const sum = args[0] + args[1];
+  return sum;
+}
+console.log(f(3, 4)); // 7
+```
+
+### 13. Factory or Higher-Order Functions
 
 A function that accept any function as input and return a new version of the function with some specific modification.
