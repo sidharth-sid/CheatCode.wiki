@@ -33,7 +33,6 @@ Welcome to the JS wiki!
     8. Promises and asynchronous programming, using closures to capture variables that need to be accessed in a callback function.
     9. Managing state in Redux, a popular library for managing application state in React applications.
     10. Creating reusable utility functions that can be used in different parts of a codebase and require access to variables in the enclosing scope.
-    <br/>
 
 ### 2. Closures Versus Classes
 
@@ -167,43 +166,43 @@ fetchData("https://api.example.com/data")
 Partial application and currying are both techniques used in functional programming to create new functions by partially applying arguments to existing functions. While they are related concepts, they differ slightly in their approach.
 </br>
 
-    # Partial Application:
+#### Partial Application:
 
-    Partial application involves fixing a number of arguments to a function, producing a new function with fewer arguments. The new function retains the fixed arguments and expects the remaining arguments when called. This allows for greater flexibility and reusability of functions. </br>
+Partial application involves fixing a number of arguments to a function, producing a new function with fewer arguments. The new function retains the fixed arguments and expects the remaining arguments when called. This allows for greater flexibility and reusability of functions. </br>
 
-    Here's an example of partial application using closure in JavaScript:
+Here's an example of partial application using closure in JavaScript:
 
-    ```javascript
-    function add(x, y) {
+```javascript
+function add(x, y) {
+  return x + y;
+}
+
+function partial(fn, ...args) {
+  return function (...moreArgs) {
+    return fn(...args, ...moreArgs);
+  };
+}
+
+const addFive = partial(add, 5); // Partially apply add function with 5
+console.log(addFive(3)); // Output: 8 (5 + 3)
+```
+
+#### Currying:
+
+Currying is the process of converting a function that takes multiple arguments into a sequence of functions that each take a single argument. Curried functions are also partially applied, but they are applied one argument at a time, resulting in a chain of single-argument functions. </br>
+
+Here's an example of currying using closure in JavaScript:
+
+```javascript
+function add(x) {
+  return function (y) {
     return x + y;
-    }
+  };
+}
 
-    function partial(fn, ...args) {
-    return function (...moreArgs) {
-        return fn(...args, ...moreArgs);
-    };
-    }
-
-    const addFive = partial(add, 5); // Partially apply add function with 5
-    console.log(addFive(3)); // Output: 8 (5 + 3)
-    ```
-
-    # Currying:
-
-    Currying is the process of converting a function that takes multiple arguments into a sequence of functions that each take a single argument. Curried functions are also partially applied, but they are applied one argument at a time, resulting in a chain of single-argument functions. </br>
-
-    Here's an example of currying using closure in JavaScript:
-
-    ```javascript
-    function add(x) {
-    return function (y) {
-        return x + y;
-    };
-    }
-
-    const addFive = add(5); // Currying: partially apply add function with 5
-    console.log(addFive(3)); // Output: 8 (5 + 3)
-    ```
+const addFive = add(5); // Currying: partially apply add function with 5
+console.log(addFive(3)); // Output: 8 (5 + 3)
+```
 
 **[ Back to Top ⬆ ](#table-of-contents---node-js)**
 
@@ -231,7 +230,7 @@ Unlike in browsers where window is the global object and properties declared wit
 
 In Node.js, just like in browser-based JavaScript, you can use the call, bind, and apply methods to control the context (the value of this) and argument passing when invoking functions. Here's how you can use them:
 
-# call:
+#### call:
 
 The call method is used to invoke a function with a specified this value and arguments provided individually.
 
@@ -245,7 +244,7 @@ const user = { role: "admin" };
 greet.call(user, "John"); // Outputs: Hello, John! I am admin.
 ```
 
-# apply:
+#### apply:
 
 The apply method is similar to call, but it accepts arguments as an array.
 
@@ -260,7 +259,7 @@ const args = ["John"];
 greet.apply(user, args); // Outputs: Hello, John! I am admin.
 ```
 
-# bind:
+#### bind:
 
 The bind method creates a new function that, when called, has its this keyword set to the provided value.
 
