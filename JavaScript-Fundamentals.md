@@ -260,6 +260,7 @@ const args = ["John"];
 
 greet.apply(user, args); // Outputs: Hello, John! I am admin.
 ```
+When we call fn.apply(null, args), we're telling JS to execute the fn function with the arguments in the args array. The null argument specifies that the function should be executed in the global scope rather than in the scope of some other object. This is useful because we want to call a function defined in the global scope from within another function.
 
 #### bind:
 
