@@ -7,8 +7,8 @@ Welcome to the JS wiki!
 | No. | Questions                                                                                   |
 | --- | ------------------------------------------------------------------------------------------- |
 |     | **JavaScript**                                                                              |
-| 1   | [JS Closures](#js-closure)                                                                  |
-| 2   | [Closures Versus Classes](#closures-versus-classes)                                         |
+| 1   | [JS Closures](#1.-js-closure)                                                               |
+| 2   | [Closures Versus Classes](#2.-closures-versus-classes)                                      |
 | 3   | [Event listeners and callbacks using closure](#event-listeners-and-callbacks-using-closure) |
 | 4   | [Memoization](#memoization)                                                                 |
 | 5   | [Use of Closure in Promises and asynchronous programming](#promise-closure)                 |
