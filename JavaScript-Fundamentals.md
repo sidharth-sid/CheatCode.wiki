@@ -4,24 +4,26 @@ Welcome to the JS wiki!
 
 ### Table of Contents - Node JS
 
-| No. | Questions                                                                           |
-| --- | ----------------------------------------------------------------------------------- |
-|     | **JavaScript**                                                                      |
-| 1   | [JS Closures](#closure)                                                             |
-| 2   | [Closures Versus Classes](#closure-vs-classes)                                      |
-| 3   | [Event listeners and callbacks using closure](#even-listener-closure)               |
-| 4   | [Memoization](#memoization)                                                         |
-| 5   | [Use of Closure in Promises and asynchronous programming](#promise-closure)         |
-| 6   | [Closure for Partial application and currying](#partial-closure)                    |
-| 7   | [globalThis and global difference in JS node.js](#global)                           |
-| 8   | [call, bind, and apply](#apply)                                                     |
-| 9   | [Generator Functions](#generator)                                                   |
-| 10  | [Function Hoisting](#hoisting)                                                      |
-| 11  | [3 major differences between arrow syntax and function syntax.](#arrow-vs-function) |
-| 12  | [Generator Functions](#generator)                                                   |
-| 13  | [factory functions](#factory)                                                       |
+| No. | Questions                                                                                   |
+| --- | ------------------------------------------------------------------------------------------- |
+|     | **JavaScript**                                                                              |
+| 1   | [JS Closures](#js-closure)                                                                  |
+| 2   | [Closures Versus Classes](#closures-versus-classes)                                         |
+| 3   | [Event listeners and callbacks using closure](#event-listeners-and-callbacks-using-closure) |
+| 4   | [Memoization](#memoization)                                                                 |
+| 5   | [Use of Closure in Promises and asynchronous programming](#promise-closure)                 |
+| 6   | [Closure for Partial application and currying](#partial-closure)                            |
+| 7   | [globalThis and global difference in JS node.js](#global)                                   |
+| 8   | [call, bind, and apply](#apply)                                                             |
+| 9   | [Generator Functions](#generator)                                                           |
+| 10  | [Function Hoisting](#hoisting)                                                              |
+| 11  | [3 major differences between arrow syntax and function syntax.](#arrow-vs-function)         |
+| 12  | [Generator Functions](#generator)                                                           |
+| 13  | [factory functions](#factory)                                                               |
 
-### 1. List of common uses of Closure
+### 1. JS Closures
+
+List of common uses of Closure
 
     1. Private variables and methods in object-oriented programming.
     2. Function factories that create functions with specific behavior depending on a parameter.
