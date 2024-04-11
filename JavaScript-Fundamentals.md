@@ -21,9 +21,7 @@ Welcome to the JS wiki!
 | 12  | [Generator Functions](#generator)                                                   |
 | 13  | [factory functions](#factory)                                                       |
 
-1. ### What is NodeJS?
-
-# List of common uses of Closure
+### 1. List of common uses of Closure
 
     1. Private variables and methods in object-oriented programming.
     2. Function factories that create functions with specific behavior depending on a parameter.
@@ -37,41 +35,41 @@ Welcome to the JS wiki!
     10. Creating reusable utility functions that can be used in different parts of a codebase and require access to variables in the enclosing scope.
     <br/>
 
-2. ### Closures Versus Classes
+### 2. Closures Versus Classes
 
-   Besides differences in syntax, both code examples essentially serve the same purpose. They both allow you to pass in some state in a "constructor" and have "methods" that access this state.<br/>
+Besides differences in syntax, both code examples essentially serve the same purpose. They both allow you to pass in some state in a "constructor" and have "methods" that access this state.<br/>
 
-   One key difference is that closures allow for true encapsulation. In the class example, there is nothing stopping you from writing addTo2.a = 3; and breaking it's expected behavior. However, in the closure example, it is theoretically impossible to access a. Note that as of 2022, true encapsulation is achievable in classes with private keyword.<br/>
+One key difference is that closures allow for true encapsulation. In the class example, there is nothing stopping you from writing addTo2.a = 3; and breaking it's expected behavior. However, in the closure example, it is theoretically impossible to access a. Note that as of 2022, true encapsulation is achievable in classes with private keyword.<br/>
 
-   Another difference is how the functions are stored in memory. If you create many instances of a class, each instance stores a single reference to the prototype object where all the methods are stored. Whereas for closures, all the "methods" are generated and a "copy" of each is stored in memory each time the outer function is called. For this reason, classes can be more efficient, particularly in the case where there are many methods.<br/>
+Another difference is how the functions are stored in memory. If you create many instances of a class, each instance stores a single reference to the prototype object where all the methods are stored. Whereas for closures, all the "methods" are generated and a "copy" of each is stored in memory each time the outer function is called. For this reason, classes can be more efficient, particularly in the case where there are many methods.<br/>
 
-3. ### Event listeners and callbacks using closure
+### 3. Event listeners and callbacks using closure
 
-   Using closures in event listeners and callbacks is a common practice in JavaScript, especially when you want to maintain access to variables or state from the outer scope within the event handler or callback function. Closures provide a way to encapsulate variables and maintain their values even after the outer function has finished executing.
-   Let's consider a simple example where we have an HTML button and we want to add an event listener to it. When the button is clicked, we want to log a message along with a counter that increments each time the button is clicked. We'll use a closure to maintain the state of the counter across multiple clicks.<br/>
+Using closures in event listeners and callbacks is a common practice in JavaScript, especially when you want to maintain access to variables or state from the outer scope within the event handler or callback function. Closures provide a way to encapsulate variables and maintain their values even after the outer function has finished executing.
+Let's consider a simple example where we have an HTML button and we want to add an event listener to it. When the button is clicked, we want to log a message along with a counter that increments each time the button is clicked. We'll use a closure to maintain the state of the counter across multiple clicks.<br/>
 
-   ```javascript
-   function handleClick() {
-     // Define a counter variable within the outer function scope
-     let counter = 0;
+```javascript
+function handleClick() {
+  // Define a counter variable within the outer function scope
+  let counter = 0;
 
-     // Return an event listener function that logs a message with the current counter value
-     return function () {
-       counter++; // Increment the counter
-       console.log(`Button clicked ${counter} times`);
-     };
-   }
+  // Return an event listener function that logs a message with the current counter value
+  return function () {
+    counter++; // Increment the counter
+    console.log(`Button clicked ${counter} times`);
+  };
+}
 
-   // Get a reference to the button element
-   const button = document.getElementById("myButton");
+// Get a reference to the button element
+const button = document.getElementById("myButton");
 
-   // Add an event listener to the button, using the handleClick function as the callback
-   button.addEventListener("click", handleClick());
-   ```
+// Add an event listener to the button, using the handleClick function as the callback
+button.addEventListener("click", handleClick());
+```
 
 **[ Back to Top ⬆ ](#table-of-contents---node-js)**
 
-4. ### Memoization
+### 4. Memoization
 
 Memoization is a technique used to optimize the performance of functions by caching the results of expensive function calls and returning the cached result when the same inputs occur again. This can significantly reduce the need for redundant computations, especially in scenarios where the function is called with the same arguments multiple times. <br/>
 
@@ -124,7 +122,9 @@ immediately invoked function expressions (IIFE)
 
 ```
 
-5. ### Use of Closure in Promises and asynchronous programming
+**[ Back to Top ⬆ ](#table-of-contents---node-js)**
+
+### 5. Use of Closure in Promises and asynchronous programming
 
 Promises and asynchronous programming are powerful concepts in JavaScript for handling asynchronous operations in a more organized and manageable way. Closures can be used in conjunction with promises to capture and maintain the context in asynchronous operations, ensuring that variables and functions have access to the correct scope even after the original function has finished executing. </br>
 
@@ -162,70 +162,72 @@ fetchData("https://api.example.com/data")
   });
 ```
 
-6. ### Closure for Partial application and currying
+### 6. Closure for Partial application and currying
 
 Partial application and currying are both techniques used in functional programming to create new functions by partially applying arguments to existing functions. While they are related concepts, they differ slightly in their approach.
 </br>
 
-# Partial Application:
+    # Partial Application:
 
-Partial application involves fixing a number of arguments to a function, producing a new function with fewer arguments. The new function retains the fixed arguments and expects the remaining arguments when called. This allows for greater flexibility and reusability of functions. </br>
+    Partial application involves fixing a number of arguments to a function, producing a new function with fewer arguments. The new function retains the fixed arguments and expects the remaining arguments when called. This allows for greater flexibility and reusability of functions. </br>
 
-Here's an example of partial application using closure in JavaScript:
+    Here's an example of partial application using closure in JavaScript:
 
-```javascript
-function add(x, y) {
-  return x + y;
-}
-
-function partial(fn, ...args) {
-  return function (...moreArgs) {
-    return fn(...args, ...moreArgs);
-  };
-}
-
-const addFive = partial(add, 5); // Partially apply add function with 5
-console.log(addFive(3)); // Output: 8 (5 + 3)
-```
-
-# Currying:
-
-Currying is the process of converting a function that takes multiple arguments into a sequence of functions that each take a single argument. Curried functions are also partially applied, but they are applied one argument at a time, resulting in a chain of single-argument functions. </br>
-
-Here's an example of currying using closure in JavaScript:
-
-```javascript
-function add(x) {
-  return function (y) {
+    ```javascript
+    function add(x, y) {
     return x + y;
-  };
-}
+    }
 
-const addFive = add(5); // Currying: partially apply add function with 5
-console.log(addFive(3)); // Output: 8 (5 + 3)
+    function partial(fn, ...args) {
+    return function (...moreArgs) {
+        return fn(...args, ...moreArgs);
+    };
+    }
+
+    const addFive = partial(add, 5); // Partially apply add function with 5
+    console.log(addFive(3)); // Output: 8 (5 + 3)
+    ```
+
+    # Currying:
+
+    Currying is the process of converting a function that takes multiple arguments into a sequence of functions that each take a single argument. Curried functions are also partially applied, but they are applied one argument at a time, resulting in a chain of single-argument functions. </br>
+
+    Here's an example of currying using closure in JavaScript:
+
+    ```javascript
+    function add(x) {
+    return function (y) {
+        return x + y;
+    };
+    }
+
+    const addFive = add(5); // Currying: partially apply add function with 5
+    console.log(addFive(3)); // Output: 8 (5 + 3)
+    ```
+
+**[ Back to Top ⬆ ](#table-of-contents---node-js)**
+
+### 7. globalThis and global difference in JS node.js
+
+In JavaScript, both globalThis and global are used to access the global object, but they have some differences, particularly in the context of Node.js.
+<br>
+globalThis: Introduced in ECMAScript 2020, globalThis provides a standard way to access the global object in JavaScript regardless of the environment. It ensures cross-environment compatibility by providing a single global object reference. In browsers, globalThis refers to the window object, while in Node.js, it refers to the global object.
+
+```javascript
+console.log(globalThis === window); // In a browser environment, outputs: true
+console.log(globalThis === global); // In Node.js, outputs: true
 ```
 
-7. ### globalThis and global difference in JS node.js
+global: In Node.js, global is the global object that represents the global scope. It contains built-in objects, functions, and variables available globally throughout the Node.js application. Anything declared without the var, let, or const keywords is added to the global object.
 
-   In JavaScript, both globalThis and global are used to access the global object, but they have some differences, particularly in the context of Node.js.
-   <br>
-   globalThis: Introduced in ECMAScript 2020, globalThis provides a standard way to access the global object in JavaScript regardless of the environment. It ensures cross-environment compatibility by providing a single global object reference. In browsers, globalThis refers to the window object, while in Node.js, it refers to the global object.
+```javascript
+global.myVariable = "Hello";
+console.log(myVariable); // Outputs: Hello
+```
 
-   ```javascript
-   console.log(globalThis === window); // In a browser environment, outputs: true
-   console.log(globalThis === global); // In Node.js, outputs: true
-   ```
+Unlike in browsers where window is the global object and properties declared without a keyword are added to window, in Node.js, you can access global variables directly or through the global object.
 
-   global: In Node.js, global is the global object that represents the global scope. It contains built-in objects, functions, and variables available globally throughout the Node.js application. Anything declared without the var, let, or const keywords is added to the global object.
-
-   ```javascript
-   global.myVariable = "Hello";
-   console.log(myVariable); // Outputs: Hello
-   ```
-
-   Unlike in browsers where window is the global object and properties declared without a keyword are added to window, in Node.js, you can access global variables directly or through the global object.
-
-8. ### call, bind, and apply
+### 8. call, bind, and apply
 
 In Node.js, just like in browser-based JavaScript, you can use the call, bind, and apply methods to control the context (the value of this) and argument passing when invoking functions. Here's how you can use them:
 
@@ -243,7 +245,9 @@ const user = { role: "admin" };
 greet.call(user, "John"); // Outputs: Hello, John! I am admin.
 ```
 
-# apply: The apply method is similar to call, but it accepts arguments as an array.
+# apply:
+
+The apply method is similar to call, but it accepts arguments as an array.
 
 ```javascript
 function greet(name) {
@@ -256,7 +260,9 @@ const args = ["John"];
 greet.apply(user, args); // Outputs: Hello, John! I am admin.
 ```
 
-# bind: The bind method creates a new function that, when called, has its this keyword set to the provided value.
+# bind:
+
+The bind method creates a new function that, when called, has its this keyword set to the provided value.
 
 ```javascript
 function greet(name) {
@@ -269,7 +275,9 @@ const greetUser = greet.bind(user);
 greetUser("John"); // Outputs: Hello, John! I am admin.
 ```
 
-9. ### Generator Functions
+**[ Back to Top ⬆ ](#table-of-contents---node-js)**
+
+### 9. Generator Functions
 
 Generator functions in JavaScript are a powerful tool for creating iterators in a lazy, memory-efficient manner. They allow you to pause and resume the execution of a function, which is particularly useful for scenarios where you need to iterate over large datasets or perform asynchronous operations.
 
@@ -328,7 +336,8 @@ const userSearchIterator = searchUsers(criteria);
 for (const user of userSearchIterator) {
   console.log(user);
 }
-
-10. ### Factory or Higher-Order Functions
-A function that accept any function as input and return a new version of the function with some specific modification.
 ```
+
+### 10. Factory or Higher-Order Functions
+
+A function that accept any function as input and return a new version of the function with some specific modification.
