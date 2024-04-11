@@ -16,10 +16,10 @@ Welcome to the JS wiki!
 | 7   | [globalThis and global difference in JS node.js](#7-globalthis-and-global-difference-in-js-nodejs)                    |
 | 8   | [call, bind, and apply](#8-call-bind-and-apply)                                                                       |
 | 9   | [Generator Functions](#9-generator-functions)                                                                         |
-| 10  | [Function Hoisting](#hoisting)                                                                                        |
-| 11  | [3 major differences between arrow syntax and function syntax.](#arrow-vs-function)                                   |
-| 12  |                                                                                                                       |
-| 13  | [factory functions](#factory)                                                                                         |
+| 10  | [Function Hoisting](#10-factory-or-higher-order-functions)                                                            |
+| 11  | [3 major differences between arrow syntax and function syntax.](#10-factory-or-higher-order-functions)                |
+| 12  | [Rest Arguments](#10-factory-or-higher-order-functions)                                                               |
+| 13  | [factory functions](#10-factory-or-higher-order-functions)                                                            |
 
 ### 1. JS Closures
 
