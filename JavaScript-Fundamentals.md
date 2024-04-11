@@ -1,6 +1,6 @@
 Welcome to the JS wiki!
 
-> Click star:   if you like the project. Pull Requests are highly appreciated.<br/>
+> Click :star:   if you like the project. Pull Requests are highly appreciated.<br/>
 
 ### Table of Contents - Node JS
 
