@@ -69,4 +69,5 @@ Above both will not select null columns.
 
 SELECT name FROM customer WHERE referee_id <> 2 OR referee_id IS NULL;
 SELECT name FROM customer WHERE referee_id != 2 OR referee_id IS NULL;
+Use this for the expected output.
 ```
