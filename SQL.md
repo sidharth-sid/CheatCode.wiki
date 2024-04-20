@@ -25,3 +25,6 @@ SELECT LENGTH('$Money$');
 * key: The index used by MySQL for this particular query execution. If this column is NULL, no index was used.
 * rows: The estimated number of rows MySQL needs to examine to execute the query.
 
+3. **MySQL usually uses one index per table in a given query**
+
+While MySQL supports multiple indexes on a table, it generally chooses to use only one index per table in a given query. This is because using multiple indexes can sometimes be less efficient due to additional overhead. Instead, MySQL's query optimizer analyzes the query and selects the most appropriate index to use based on factors such as the query's conditions and the statistics of the table.
