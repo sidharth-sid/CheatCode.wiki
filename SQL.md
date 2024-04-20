@@ -106,6 +106,12 @@ GROUP BY customer_id;
 At many instances, user would like to access data of the previous row or any row before the previous row from the current row.
 These functions are particularly useful for calculating differences between neighboring rows, identifying trends, analyzing time series data, and more. 
 They provide a powerful tool for working with data that exhibits sequential or temporal relationships. The Lag function uses NULL as the default value for data beyond the partition's scope. The previous value can be returned on the same record without the use of self join making it straightforward to compare. So can be used instead of self-JOIN.
+```
+SELECT m1.*, (m2.salary - m1.salary) as hike
+FROM Employee m1, Employee m2
+WHERE DATEDIFF('YEAR', m1.year, m2.year) =1;
+```
+
 Syntax:
 ```
 LAG (scalar_expression [, offset [, default ]]) 
