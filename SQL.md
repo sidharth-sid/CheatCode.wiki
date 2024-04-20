@@ -18,7 +18,8 @@ SELECT LENGTH('$Money$');
 //Outputs: 7
 ```
 
-## 2. MySQL's **EXPLAIN** statement is a powerful tool for analyzing and optimizing query performance.
+## 2. MySQL's **EXPLAIN** statement.
+It is a powerful tool for analyzing and optimizing query performance.
 When you prefix a SELECT statement with EXPLAIN, MySQL provides information about how it plans to execute the query, including details about the query execution plan, indexes used, and the order in which tables are accessed.
 * select_type:  type of select query being executed. Common values include *SIMPLE* (a simple select without subqueries or unions), *PRIMARY* (the outermost query in a subquery), *SUBQUERY* (a subquery in the select list or WHERE clause), *UNION*, etc.
 * type: The type of access method used for reading rows. This column provides insight into how MySQL is accessing the data, whether it uses indexes, performing full table scans, etc. Common values include *const* (a constant table with a single row), *ref* (using a non-unique index), *range* (using an index to retrieve a range of rows), *index* (scanning the entire index), *ALL* (a full table scan), etc.
