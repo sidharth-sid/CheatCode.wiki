@@ -9,11 +9,13 @@ For single-byte character sets like Latin1, LENGTH() returns the same value as C
 However, for multi-byte character sets like UTF-8, LENGTH() may return a different value from CHAR_LENGTH(). This is because LENGTH() counts bytes, not characters. So, if your string contains multi-byte characters, LENGTH() will count each byte of those characters separately.
 Example:
 
-`SELECT CHAR_LENGTH('$Money$');`
-`// Outputs: 7`
+```
+SELECT CHAR_LENGTH('$Money$');
+// Outputs: 7
 
-`SELECT LENGTH('$Money$');`
-`//Outputs: 7`
+SELECT LENGTH('$Money$');
+//Outputs: 7
+```
 
 2. MySQL's EXPLAIN statement is a powerful tool for analyzing and optimizing query performance. When you prefix a SELECT statement with EXPLAIN, MySQL provides information about how it plans to execute the query, including details about the query execution plan, indexes used, and the order in which tables are accessed.
 * select_type: This describes the type of select query being executed. Common values include SIMPLE (a simple select without subqueries or unions), PRIMARY (the outermost query in a subquery), SUBQUERY (a subquery in the select list or WHERE clause), UNION, etc.
