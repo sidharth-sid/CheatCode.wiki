@@ -1,6 +1,5 @@
 # Tips & Tricks
 
-***
 
 1. CHAR_LENGTH vs LENGTH()
 
@@ -9,10 +8,9 @@ LENGTH() is a function that returns the length of a string in bytes.
 For single-byte character sets like Latin1, LENGTH() returns the same value as CHAR_LENGTH().
 However, for multi-byte character sets like UTF-8, LENGTH() may return a different value from CHAR_LENGTH(). This is because LENGTH() counts bytes, not characters. So, if your string contains multi-byte characters, LENGTH() will count each byte of those characters separately.
 Example:
-``
-SELECT CHAR_LENGTH('$Money$');
-// Outputs: 7
 
-SELECT LENGTH('$Money$');
-//Outputs: 7
-``
+`SELECT CHAR_LENGTH('$Money$');`
+`// Outputs: 7`
+
+`SELECT LENGTH('$Money$');`
+`//Outputs: 7`
