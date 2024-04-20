@@ -100,3 +100,31 @@ WHERE visit_id NOT IN (
 	)
 GROUP BY customer_id;
 ```
+
+## 5. Window Functions LEAD() and LAG() 
+
+These functions are particularly useful for calculating differences between neighboring rows, identifying trends, analyzing time series data, and more. 
+They provide a powerful tool for working with data that exhibits sequential or temporal relationships. The Lag function uses NULL as the default value for data beyond the partition's scope.
+Syntax:
+```
+LAG (scalar_expression [, offset [, default ]]) 
+    OVER ( [ partition_by_clause ] order_by_clause )
+```
+```
+SELECT *,
+    LAG(salary, 1, 'NO DATA') OVER (
+	ORDER BY salary ASC) AS previous_salary
+FROM Employee;
+```
+```
+SELECT 
+    employee_id, 
+    year, 
+    salary,
+    LAG(salary, 1, 'NO DATA') OVER (
+	PARTITION BY employee_id 
+	ORDER BY year) AS previous_salary
+FROM
+    Employee;
+```
+The PARTITION BY clause divides the result set into groups by employee_id. 
