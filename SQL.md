@@ -71,3 +71,32 @@ SELECT name FROM customer WHERE referee_id <> 2 OR referee_id IS NULL;
 SELECT name FROM customer WHERE referee_id != 2 OR referee_id IS NULL;
 Use this for the expected output.
 ```
+## 4. USING Clause
+
+Only columns with the same name can be used with USING.If the columns have different names.
+```
+SELECT *
+FROM user
+JOIN profile USING (user_id);
+```
+## 4. NOT EXISTS
+
+In MySQL, the NOT EXISTS clause is used to check for the absence of matching rows in a subquery. It's typically used in conjunction with a correlated subquery to find rows in one table that do not have corresponding rows in another table based on some condition. 
+```
+SELECT customer_id, COUNT(visit_id) as count_no_trans 
+FROM Visits v
+WHERE NOT EXISTS (
+	SELECT visit_id FROM Transactions t 
+	WHERE t.visit_id = v.visit_id
+	)
+GROUP BY customer_id
+
+Same as 
+
+SELECT customer_id, COUNT(visit_id) as count_no_trans 
+FROM Visits
+WHERE visit_id NOT IN (
+	SELECT visit_id FROM Transactions
+	)
+GROUP BY customer_id;
+```
