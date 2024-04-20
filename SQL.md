@@ -30,3 +30,43 @@ When you prefix a SELECT statement with EXPLAIN, MySQL provides information abou
 ## 3. **MySQL usually uses one index per table in a given query**
 
 While MySQL supports multiple indexes on a table, it generally chooses to use only one index per table in a given query. This is because using multiple indexes can sometimes be less efficient due to additional overhead. Instead, MySQL's query optimizer analyzes the query and selects the most appropriate index to use based on factors such as the query's conditions and the statistics of the table.
+
+## 4. Use of <> (!=) and IS NULL 
+MySQL uses three-valued logic -- TRUE, FALSE and UNKNOWN. Anything compared to NULL evaluates to the third value: UNKNOWN.
+
+Example:
+Find the names of the customer that are not referred by the customer with id = 2.
+```
++----+------+------------+
+| id | name | referee_id |
++----+------+------------+
+| 1  | Will | null       |
+| 2  | Jane | null       |
+| 3  | Alex | 2          |
+| 4  | Bill | null       |
+| 5  | Zack | 1          |
+| 6  | Mark | 2          |
++----+------+------------+
+Output: 
++------+
+| name |
++------+
+| Will |
+| Jane |
+| Bill |
+| Zack |
++------+
+
+SELECT name FROM customer WHERE referee_Id <> 2;
+SELECT name FROM customer WHERE referee_Id != 2;
+Output: 
++------+
+| name |
++------+
+| Zack |
++------+
+Above both will not select null columns.
+
+SELECT name FROM customer WHERE referee_id <> 2 OR referee_id IS NULL;
+SELECT name FROM customer WHERE referee_id != 2 OR referee_id IS NULL;
+```
