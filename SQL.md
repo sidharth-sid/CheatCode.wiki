@@ -11,11 +11,11 @@ For single-byte character sets like Latin1, LENGTH() returns the same value as C
 Example:
 
 ```
-SELECT CHAR_LENGTH('šMoneyšš');
+SELECT CHAR_LENGTH('München');
 // Outputs: 7
 
-SELECT LENGTH('šMoneyš');
-//Outputs: 9
+SELECT LENGTH('München');
+//Outputs: 8
 ```
 
 ## 2. MySQL's **EXPLAIN** statement.
