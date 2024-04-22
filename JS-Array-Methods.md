@@ -144,3 +144,197 @@ console.log("Case 5: Negative start index: ", case5);
 //output
 "Case 5: Negative start index: ",  [7, 8, 9] 
 ```
+## some() Method
+Check whether at least one of the elements of the array satisfies the condition checked by the argument function.
+True/False -Output
+```
+array.some(callback(element, index, array), thisArg);
+
+function isGreaterThan5(element, index, array) {
+    return element > 5;
+}
+
+
+// Driver code
+// Original array
+let array = [2, 5, 8, 1, 4];
+
+// Checking for the condition in array
+let value = array.some(isGreaterThan5);
+
+console.log(value);
+
+//output
+true
+```
+## reduce() Method
+The method is used to reduce the array to a single value and executes a provided function for each value of the array (from left to right) and the return value of the function is stored in an accumulator.
+
+```
+array.reduce(callback(accumulator, currentValue, index, array), initialValue);
+
+// Original array
+let arr = [88, 50, 25, 10];
+
+// Perform reduce method
+let sub = arr.reduce(geeks);
+
+function geeks(total, num) {
+    return total - num;
+}
+
+console.log(sub);
+
+//output
+3
+```
+## map() Method
+It creates an array by calling a specific function on each element present in the parent array. It is a non-mutating method. This method iterates over an array and calls the function on every element of an array.
+
+```
+array.map(callback(currentValue, index, array), thisArg);
+
+// Original array
+let arr = [4, 9, 16, 25];
+
+// Performing map method
+let sub = arr.map(geeks);
+
+function geeks() {
+    return arr.map(Math.sqrt);
+}
+
+console.log(sub);
+
+//Output
+[ [ 2, 3, 4, 5 ], [ 2, 3, 4, 5 ], [ 2, 3, 4, 5 ], [ 2, 3, 4, 5 ] ]
+```
+## Array.prototype.at()
+The at() method of [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) instances takes an integer value and returns the item at that index, allowing for positive and negative integers. Negative integers count back from the last item in the array.
+```
+at(index)
+
+const array1 = [5, 12, 8, 130, 44];
+
+let index = 2;
+
+console.log(`An index of ${index} returns ${array1.at(index)}`);
+// Expected output: "An index of 2 returns 8"
+
+index = -2;
+
+console.log(`An index of ${index} returns ${array1.at(index)}`);
+// Expected output: "An index of -2 returns 130"
+```
+## Array.prototype.entries()
+
+```
+entries();
+
+const array1 = ['a', 'b', 'c'];
+const iterator1 = array1.entries();
+
+console.log(iterator1.next().value);
+// Expected output: Array [0, "a"]
+
+console.log(iterator1.next().value);
+// Expected output: Array [1, "b"]
+```
+
+## Array.prototype.every()
+The every() method of [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) instances tests whether all elements in the array pass the test implemented by the provided function. It returns a Boolean value.
+```
+every(callbackFn, thisArg)
+
+const isBelowThreshold = (currentValue) => currentValue < 40;
+const array1 = [1, 30, 39, 29, 10, 13];
+console.log(array1.every(isBelowThreshold));
+// Expected output: true
+```
+## Array.prototype.fill()
+The fill() method instances changes all elements within a range of indices in an array to a static value. It returns the modified array.
+```
+fill(value, start, end)
+
+const array1 = [1, 2, 3, 4];
+// Fill with 0 from position 2 until position 4
+console.log(array1.fill(0, 2, 4));
+// Expected output: Array [1, 2, 0, 0]
+
+// Fill with 5 from position 1
+console.log(array1.fill(5, 1));
+// Expected output: Array [1, 5, 5, 5]
+
+console.log(array1.fill(6));
+// Expected output: Array [6, 6, 6, 6]
+```
+filter(callbackFn, thisArg);
+
+## Array.prototype.filter()
+The filter() method instances creates a [shallow copy](https://developer.mozilla.org/en-US/docs/Glossary/Shallow_copy) of a portion of a given array, filtered down to just the elements from the given array that pass the test implemented by the provided function.
+```
+const words = ['spray', 'elite', 'exuberant', 'destruction', 'present'];
+
+const result = words.filter((word) => word.length > 6);
+
+console.log(result);
+// Expected output: Array ["exuberant", "destruction", "present"]
+
+```
+## Array.prototype.find()
+The find() method instances return the first element in the provided array that satisfies the provided testing function. If no values satisfy the testing function, is returned.
+```
+find(callbackFn, thisArg);
+
+const array1 = [5, 12, 8, 130, 44];
+
+const found = array1.find((element) => element > 10);
+
+console.log(found);
+// Expected output: 12
+```
+## Array.prototype.findIndex()
+The findIndex() method instances returns the index of the first element in an array that satisfies the provided testing function. If no elements satisfy the testing function, -1 is returned.
+
+```
+findIndex(callbackFn, thisArg)
+
+const array1 = [5, 12, 8, 130, 44];
+const isLargeNumber = (element) => element > 13;
+console.log(array1.findIndex(isLargeNumber));
+// Expected output: 3
+```
+
+## Array.prototype.includes()
+The includes() method instances determines whether an array includes a certain value among its entries, returning true or false as appropriate.
+```
+includes(searchElement, fromIndex)
+
+const array1 = [1, 2, 3];
+console.log(array1.includes(2));
+// Expected output: true
+const pets = ['cat', 'dog', 'bat'];
+console.log(pets.includes('cat'));
+// Expected output: true
+console.log(pets.includes('at'));
+// Expected output: false
+```
+
+## Array.isArray()
+The Array.isArray() static method determines whether the passed value is an array
+```
+Array.isArray(value)
+``
+
+## Array.prototype.reverse()
+The reverse() method instances reverses an array and returns the reference to the same array, the first array element now becoming the last, and the last array element becoming the first. In other words, elements order in the array will be turned towards the direction opposite to that previously stated.
+```
+reverse()
+```
+
+## Array.prototype.sort()
+The sort() method  instances sorts the elements of an array [in place](https://en.wikipedia.org/wiki/In-place_algorithm) and returns the reference to the same array, now sorted. The default sort order is ascending, built upon converting the elements into strings, then comparing their sequences of UTF-16 code units values.
+
+```
+sort(compareFn)
+```
