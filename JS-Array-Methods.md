@@ -131,11 +131,13 @@ const case1 = arr.slice(0, 3);
 console.log("First 3 Array Elements: ", case1);
 //output
 "First 3 Array Elements: ",  [1, 2, 3] 
+
 // Case 2: Extract the last 3 array elements
 const case2 = arr.slice(-3);
 console.log("Last 3 Array Elements: ", case2);
 //Output
  "Last 3 Array Elements: ",  [8, 9, 10] 
+
 // Case 5: Negative start index
 const case5 = arr.slice(-4, 9);
 console.log("Case 5: Negative start index: ", case5);
