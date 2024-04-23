@@ -377,3 +377,24 @@ console.log(f(3, 4)); // 7
 ### 13. Factory or Higher-Order Functions
 
 A function that accept any function as input and return a new version of the function with some specific modification.
+
+### 13. Test pyramid
+
+#### Unit Tests:
+* Unit tests are the foundation of the test pyramid and form the base layer.
+* They are small, focused tests that verify the behavior of individual components or units of code, such as functions, methods, or classes, in isolation from their dependencies.
+* Unit tests are typically fast to execute, easy to write, and provide quick feedback during development.
+* They help ensure that each unit of code behaves as expected and can be easily maintained and refactored without breaking existing functionality.
+* In Node.js applications, unit tests are often written using testing frameworks like Jest, Mocha, or Jasmine, along with mocking libraries like Sinon or Jest's mocking capabilities.
+#### Integration Tests:
+* Integration tests sit in the middle layer of the test pyramid, above unit tests.
+* They verify the interactions and collaborations between different units or components of the system, ensuring that they work together correctly as a cohesive whole.
+* Integration tests focus on testing the integration points between components, such as API endpoints, database interactions, external service integrations, or communication between modules.
+* Integration tests are slower and more complex than unit tests because they involve more moving parts and often require setting up and tearing down test environments.
+* In Node.js applications, integration tests may involve using testing frameworks like Supertest or Axios for API testing, database libraries like Knex or Sequelize for database testing, or mocking external services using tools like Nock.
+#### End-to-End (E2E) Tests:
+* End-to-end tests form the top layer of the test pyramid.
+* They simulate real user interactions with the application from end to end, covering the entire application stack, including frontend interfaces, backend services, and external dependencies.
+* End-to-end tests focus on verifying the application's behavior from the user's perspective, ensuring that all components work together seamlessly to deliver the intended functionality.
+* E2E tests are the slowest and most complex type of tests because they involve running the entire application stack and often require setting up and deploying the application in a test environment.
+* In Node.js applications, E2E tests may be written using frameworks like Cypress, Selenium, or Puppeteer for browser automation, or tools like SuperTest or TestCafe for API testing.
