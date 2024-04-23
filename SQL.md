@@ -152,3 +152,10 @@ The DENSE_RANK() function also assigns a unique rank to each distinct row within
 ```
 The DENSE_RANK() function also assigns a unique rank to each distinct row within a partition of the result set. However, unlike RANK(), DENSE_RANK() does not skip ranks when there are ties. Instead, it assigns consecutive ranks to tied rows.
 ```
+## Prepared statements
+Prepared statements help prevent SQL injection attacks by separating SQL code from user input. 
+* Parameterized Queries: Prepared statements, also known as parameterized queries, allow you to define SQL queries with placeholders for parameters. These placeholders are then replaced with actual values when the query is executed.
+* Separation of Code and Data: By using placeholders for input data, prepared statements ensure that user input is treated as data rather than part of the SQL code. This separation prevents attackers from injecting malicious SQL code into the query.
+* Automatic Escaping: Prepared statement libraries automatically handle proper escaping of input values, ensuring that special characters are properly sanitized before being incorporated into the query.
+* Compilation and Caching: Prepared statements are compiled and cached by the database server, which can improve performance by avoiding repetitive query parsing and optimization.
+* No Concatenation: Since user input is provided as separate parameters, there is no need for string concatenation or interpolation in the SQL query, which is a common source of SQL injection vulnerabilities.
