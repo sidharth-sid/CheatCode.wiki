@@ -85,3 +85,49 @@ Promise.race([promise1, promise2]).then((value) => {
 // Expected output: "two"
 ```
 It's useful when you want the first async task to complete, but do not care about its eventual state (i.e. it can either succeed or fail).
+
+## Process & Threads
+The processes in a computer are all the programs that are running and interacting with the processor. When starting a process, the operating system allocates memory and resources for its execution. 
+* Every process initially starts with a single main thread.
+* A process is composed of one or more threads.
+* A process can instantiate other processes called subprocesses.
+
+### child process
+In Node.js, child processes allow you to execute other processes (commands or scripts) from within your Node.js application. 
+Some features to highlight of these methods in Nodejs:
+* Inherit from EventEmitter: Therefore, they allow you to listen to events like error , close andmessage .
+* Stdio standard: Additionally, the 3 stdio standards can be used as stdin , stdout y stderr .
+#### child_process.exec
+The exec method spawns a new shell process and proceeds with executing commands in that shell.
+Use Cases:
+* Suitable for running simple shell commands or scripts that do not produce a large amount of output.
+* Useful when you need to capture the output of the command/script in its entirety, such as parsing or processing it afterward.
+```
+const { exec } = require('child_process');
+exec('ping google.com', (error, stdout, stderr) => {
+  
+  if (error) {
+    console.error(`error: ${error.message}`);
+    return;
+  }
+if (stderr) {
+    console.error(`stderr: ${stderr}`);
+    return;
+  }
+console.log(`stdout:\n${stdout}`);
+});
+```
+#### child_process.spawn
+The spawn method creates a new process by executing a command with stream manipulation. This method is intended for working with intensive workloads.
+Use Cases:
+* Ideal for long-running processes or when you need to interact with the process in real-time, such as streaming stdout/stderr or sending input to the child process.
+* Useful for running commands or scripts that produce a large amount of output or run for an extended period.
+#### child_process.execFile
+Use Cases:
+* Similar to exec but more efficient for running executable files directly without involving the shell.
+* Useful when you want to execute a specific executable file with arguments.
+#### child_process.fork
+child_process.fork() is a variant of child_process.spawn() allowing communication between parent and child via send(). It facilitates the isolation of compute-heavy tasks from the main event loop, but numerous child processes can impact performance due to each having its own memory.
+Use Cases:
+* Used to create new instances of the Node.js runtime, each with its own event loop and memory space.
+* Ideal for creating multiple instances of a Node.js application for scalability or parallel processing.
