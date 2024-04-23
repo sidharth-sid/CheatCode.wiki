@@ -92,7 +92,12 @@ The processes in a computer are all the programs that are running and interactin
 * A process is composed of one or more threads.
 * A process can instantiate other processes called subprocesses.
 Threads within the same process share the same memory space and resources, including the same event loop.Also they can access the same data structures and variables. This shared memory model can lead to race conditions and other concurrency issues if not properly synchronized. Libraries like libuv, which underpins Node.js, use threads internally for handling asynchronous I/O operations. 
-
+## clusters
+* Clusters are a feature in Node.js that allow you to create multiple instances of a Node.js process, each running on a separate CPU core or system CPU.
+* Clusters are typically used to achieve horizontal scaling and load balancing by distributing incoming connections or requests across multiple instances of a Node.js application.
+* Each instance of a Node.js application in a cluster operates independently and may run on a separate CPU core or system CPU.
+* Clusters are managed by a master process, which forks child processes to create multiple instances of the Node.js application.
+* Clusters are implemented using the built-in cluster module in Node.js, which provides APIs for creating, managing, and communicating with child processes in a cluster.
 ## child process
 In Node.js, child processes allow you to execute other processes (commands or scripts) from within your Node.js application. 
 Some features to highlight of these methods in Nodejs:
