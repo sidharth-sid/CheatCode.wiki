@@ -211,3 +211,8 @@ worker_threads module is designed for running JavaScript code in parallel thread
 const worker = require('node:worker_threads'); 
 ```
 If this thread is a [Worker](https://nodejs.org/api/worker_threads.html#class-worker), this is a [MessagePort](https://nodejs.org/api/worker_threads.html#class-messageport) allowing communication with the parent thread. Messages sent using parentPort.postMessage() are available in the parent thread using worker.on('message'), and messages sent from the parent thread using worker.postMessage() are available in this thread using parentPort.on('message').
+
+##  Promises & Observables
+A promise represents the eventual completion (or failure) of an asynchronous operation and its resulting value. They are commonly used for network requests, file I/O, or other asynchronous tasks where there is only one result. Promises do not support cancellation out of the box. Once a promise is created, it will continue to execute until it settles, regardless of whether the consumer is still interested in its result.
+
+An observable is a data stream that emits multiple values over time, potentially asynchronously. Observables can represent a single value, multiple values, or an infinite stream of values. Observables can be subscribed to, and subscribers receive notifications for each emitted value, as well as notifications for completion or error. They are particularly useful for handling events, user input, or any data that changes over time. Observables support cancellation through the use of subscriptions. When a subscriber unsubscribes from an observable, it stops receiving notifications from that observable, allowing resources to be released and potentially stopping ongoing asynchronous operations.
