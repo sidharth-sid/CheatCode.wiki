@@ -93,7 +93,7 @@ The processes in a computer are all the programs that are running and interactin
 * A process can instantiate other processes called subprocesses.
 Threads within the same process share the same memory space and resources, including the same event loop.Also they can access the same data structures and variables. This shared memory model can lead to race conditions and other concurrency issues if not properly synchronized. Libraries like libuv, which underpins Node.js, use threads internally for handling asynchronous I/O operations. 
 
-### child process
+## child process
 In Node.js, child processes allow you to execute other processes (commands or scripts) from within your Node.js application. 
 Some features to highlight of these methods in Nodejs:
 * Inherit from EventEmitter: Therefore, they allow you to listen to events like error , close andmessage .
