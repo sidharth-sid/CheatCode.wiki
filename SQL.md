@@ -101,7 +101,8 @@ WHERE visit_id NOT IN (
 GROUP BY customer_id;
 ```
 
-## 5. Window Functions LEAD() and LAG() 
+## 5. Window Functions 
+### LEAD() and LAG() 
 
 At many instances, user would like to access data of the previous row or any row before the previous row from the current row.
 These functions are particularly useful for calculating differences between neighboring rows, identifying trends, analyzing time series data, and more. 
@@ -135,3 +136,19 @@ FROM
     Employee;
 ```
 The PARTITION BY clause divides the result set into groups by employee_id. 
+### RANK() & DENSE_RANK()
+Iused to assign a ranking to rows within a partition of a result set based on specified criteria. However, they differ in how they handle ties (rows with the same values).
+The RANK() function assigns a unique rank to each distinct row within a partition of the result set. If multiple rows have the same values and would receive the same rank, the next rank in the sequence is skipped.
+```
+SELECT
+    column1,
+    column2,
+    RANK() OVER (PARTITION BY partition_column ORDER BY order_column) AS rank
+FROM
+    table_name;
+```
+
+The DENSE_RANK() function also assigns a unique rank to each distinct row within a partition of the result set. However, unlike RANK(), DENSE_RANK() does not skip ranks when there are ties. Instead, it assigns consecutive ranks to tied rows.
+```
+The DENSE_RANK() function also assigns a unique rank to each distinct row within a partition of the result set. However, unlike RANK(), DENSE_RANK() does not skip ranks when there are ties. Instead, it assigns consecutive ranks to tied rows.
+```
