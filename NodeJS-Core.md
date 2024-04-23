@@ -122,10 +122,52 @@ The spawn method creates a new process by executing a command with stream manipu
 Use Cases:
 * Ideal for long-running processes or when you need to interact with the process in real-time, such as streaming stdout/stderr or sending input to the child process.
 * Useful for running commands or scripts that produce a large amount of output or run for an extended period.
+```
+const { spawn } = require('child_process');
+ const pythonEngine = spawn('python3', [
+      scriptPath,
+      userId,
+      host,
+      user,
+      password,
+      database,
+      isOnboarding,
+      limit,
+    ]);
+
+    pythonEngine.stdout.on('data', (data) => {
+      resolve(users);
+    });
+
+    pythonEngine.stderr.on('data', (data) => {
+      logger.error(data, 'pythonEngine', {userId});
+      reject(data);
+    });
+
+    pythonEngine.on('close', (code) => {
+      if(code){
+        logger.error(`child process exited with code ${code}`);
+      }
+    });
+
+    pythonEngine.on('error', function(err) {
+      logger.error(err, 'PythonExecuteScript')
+    });
+
+```
 #### child_process.execFile
 Use Cases:
 * Similar to exec but more efficient for running executable files directly without involving the shell.
 * Useful when you want to execute a specific executable file with arguments.
+```
+const { execFile } = require('node:child_process');
+const child = execFile('node', ['--version'], (error, stdout, stderr) => {
+  if (error) {
+    throw error;
+  }
+  console.log(stdout);
+});
+```
 #### child_process.fork
 child_process.fork() is a variant of child_process.spawn() allowing communication between parent and child via send(). It facilitates the isolation of compute-heavy tasks from the main event loop, but numerous child processes can impact performance due to each having its own memory.
 Use Cases:
