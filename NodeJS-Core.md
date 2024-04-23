@@ -68,7 +68,7 @@ Promise.any(promises).then((value) => console.log(value));
 This method is useful for returning the first promise that fulfills. It short-circuits after a promise fulfills, so it does not wait for the other promises to complete once it finds one.
 
 ### Promise.race()
-Also, unlike [Promise.race()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race), which returns the first settled value (either fulfillment or rejection), this method returns the first fulfilled value. This method ignores all rejected promises up until the first promise that fulfills.
+Also, unlike [Promise.race()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race), which returns the first settled value (either fulfillment or rejection), this method returns the first fulfilled value. This method ignores all rejected promises up until the first promise that fulfilled.
 ```
 const promise1 = new Promise((resolve, reject) => {
   setTimeout(resolve, 500, 'one');
@@ -91,6 +91,7 @@ The processes in a computer are all the programs that are running and interactin
 * Every process initially starts with a single main thread.
 * A process is composed of one or more threads.
 * A process can instantiate other processes called subprocesses.
+Threads within the same process share the same memory space and resources, including the same event loop.Also they can access the same data structures and variables. This shared memory model can lead to race conditions and other concurrency issues if not properly synchronized. Libraries like libuv, which underpins Node.js, use threads internally for handling asynchronous I/O operations. 
 
 ### child process
 In Node.js, child processes allow you to execute other processes (commands or scripts) from within your Node.js application. 
@@ -203,3 +204,10 @@ const child = execFile('node', ['--version'], (error, stdout, stderr) => {
   console.log(stdout);
 });
 ```
+
+## Worker Threads
+worker_threads module is designed for running JavaScript code in parallel threads within a single Node.js process. It allows you to create multiple threads that share the same memory space and communicate with each other using a message-passing mechanism. Threads created with worker_threads share the same memory space and resources, allowing them to access the same data structures and variables. However, they run in separate JavaScript execution contexts, providing better isolation than sharing memory directly between threads.Threads created with worker_threads communicate with each other using a message-passing API similar to the one used with child_process. They can send and receive messages asynchronously using the postMessage() and on('message') methods.
+```
+const worker = require('node:worker_threads'); 
+```
+If this thread is a [Worker](https://nodejs.org/api/worker_threads.html#class-worker), this is a [MessagePort](https://nodejs.org/api/worker_threads.html#class-messageport) allowing communication with the parent thread. Messages sent using parentPort.postMessage() are available in the parent thread using worker.on('message'), and messages sent from the parent thread using worker.postMessage() are available in this thread using parentPort.on('message').
