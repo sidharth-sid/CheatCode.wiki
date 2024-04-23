@@ -31,3 +31,40 @@ for(var i=0; i<3; i++){
 ```
 console.log( typeof typeof 1); // string as typeof 1--> 'number', typeof 'number' ---> 'string'
 ```
+
+## Array
+``
+let array = [1, 2, 3];
+array[6] = 9;
+console.log(array[5]);
+//undefined
+```
+## Type Cast
+```
+console.log(1 +  "2" + "2");
+// 122
+```
+```
+console.log("This is a string." instanceof String);
+//false
+```
+```
+console.log(('b' + 'a' + + 'a' + 'a').toLowerCase());
+// banana
+```
+```
+console.log(3 > 2 > 1);
+//false
+```
+
+```
+const isTrue = true == [];
+const isFalse = true == ![];
+
+console.log(isTrue + isFalse); //0
+```
+```
+console.log(String.raw`HelloTwitter\nworld`);
+//HelloTwitter\nworld
+```
+
