@@ -119,6 +119,8 @@ console.log(`stdout:\n${stdout}`);
 ```
 #### child_process.spawn
 The spawn method creates a new process by executing a command with stream manipulation. This method is intended for working with intensive workloads.
+The child process communicates with the parent process by writing data to its stdout stream and reading data from its stdin stream.
+The parent process communicates with the child process by writing data to its stdin stream and reading data from its stdout and stderr streams.
 Use Cases:
 * Ideal for long-running processes or when you need to interact with the process in real-time, such as streaming stdout/stderr or sending input to the child process.
 * Useful for running commands or scripts that produce a large amount of output or run for an extended period.
@@ -155,6 +157,39 @@ const { spawn } = require('child_process');
     });
 
 ```
+
+#### child_process.fork
+child_process.fork() is a variant of child_process.spawn() allowing communication between parent and child via send(). It facilitates the isolation of compute-heavy tasks from the main event loop, but numerous child processes can impact performance due to each having its own memory.
+With fork, communication between the parent and child processes is achieved through a message-passing mechanism.
+The child process has a built-in process.send() method to send messages to the parent process.
+The parent process also has a send() method available on the child object to send messages to the child process.
+child_process.fork in Node.js is specifically designed to fork child processes running JavaScript code within the Node.js runtime. It is not intended for executing non-JavaScript scripts, such as Python scripts.
+Use Cases:
+* Used to create new instances of the Node.js runtime, each with its own event loop and memory space.
+* Ideal for creating multiple instances of a Node.js application for scalability or parallel processing.
+```
+// parent.js
+const { fork } = require('child_process');
+
+// Fork a new Node.js process
+const childProcess = fork('child.js');
+
+// Send a message to the child process
+childProcess.send('Hello from parent process!');
+
+// Listen for messages from the child process
+childProcess.on('message', (msg) => {
+  console.log('Parent received message:', msg);
+});
+
+```
+```
+// child.js
+process.on('message', (msg) => {
+  console.log('Child received message:', msg);
+  process.send('Hello from child process!');
+});
+```
 #### child_process.execFile
 Use Cases:
 * Similar to exec but more efficient for running executable files directly without involving the shell.
@@ -168,8 +203,3 @@ const child = execFile('node', ['--version'], (error, stdout, stderr) => {
   console.log(stdout);
 });
 ```
-#### child_process.fork
-child_process.fork() is a variant of child_process.spawn() allowing communication between parent and child via send(). It facilitates the isolation of compute-heavy tasks from the main event loop, but numerous child processes can impact performance due to each having its own memory.
-Use Cases:
-* Used to create new instances of the Node.js runtime, each with its own event loop and memory space.
-* Ideal for creating multiple instances of a Node.js application for scalability or parallel processing.
