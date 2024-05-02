@@ -1,6 +1,6 @@
-[Daily Learn Quiz](https://javascriptquiz.com/)
-</br>
-[Github - Challenges](https://github.com/rradfar/javascript-coding-challenges)
+* [Daily Learn Quiz](https://javascriptquiz.com/)
+
+* [Github - Challenges](https://github.com/rradfar/javascript-coding-challenges)
 
 ## Difference Between null and undefined
 The only difference between the two is that null is explicit while undefined is implicit. When a variable has not been given a value, undefined is inferred. When null is set as the value we explicitly say that there is no value. When we don’t know there’s no value, undefined is used, and when we know there’s no value, null is used.
