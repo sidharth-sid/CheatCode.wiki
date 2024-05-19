@@ -1,0 +1,13 @@
+# 1. API Protocols
+> REST API
+> WEBHOOKS
+> GRAPHQL
+> SOAP
+> gRPC
+> MQTT
+> SSE
+> AMQP
+> EDI
+> EDA
+
+
