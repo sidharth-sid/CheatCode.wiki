@@ -32,13 +32,28 @@ Features:
 - a protocol with strict standards and robust building features 
 - Though outdated proves valuable in certain contexts with it strict standards strong typing and security features including authentication authorization and encryption
 - suited for Enterprise environments it shines in Industries such as Financial Services Healthcare and governmentsectors where contractual compliance and data Integrity are essential 
+
 ## 5.  gRPC
+RPC (Remote Procedure Call) is called “remote” because it enables communications between remote services when services are deployed to different servers under microservice architecture. 
 Features: 
  - build on HTTP 2
  - modern high performance protocol for comms b/w services
  - define protocol buffers to define service methods and msg formats
  - low latency , high throughput, support for multiple languages 
 -  good choice for distributed systems in data centers
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/b1b0e79e-dca9-401a-8f56-020e003543d2)
+Step 1: A REST call is made from the client. The request body is usually in JSON format.
+
+Steps 2 - 4: The order service (gRPC client) receives the REST call, transforms it, and makes an RPC call to the payment service. gRPC encodes the client stub into a binary format and sends it to the low-level transport layer.
+
+Step 5: gRPC sends the packets over the network via HTTP2. Because of binary encoding and network optimizations, gRPC is said to be 5X faster than JSON.
+
+Steps 6 - 8: The payment service (gRPC server) receives the packets from the network, decodes them, and invokes the server application.
+
+Steps 9 - 11: The result is returned from the server application, and gets encoded and sent to the transport layer.
+
+Steps 12 - 14: The order service receives the packets, decodes them, and sends the result to the client application.
+
 ## 6.  MQTT
 ## 7.  SSE
 ## 8.  AMQP
