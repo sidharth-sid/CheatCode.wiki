@@ -1,5 +1,8 @@
 # 1. API Protocols
 [ByteByteGo](https://github.com/ByteByteGoHq/system-design-101?tab=readme-ov-file#rest-api-vs-graphql)
+
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/127daa40-0c22-463d-bacc-6888c5f13ab9)
+
 ## 1.  REST API
 Features:
  - Easy, simple, stateless,  use http/https protocols
