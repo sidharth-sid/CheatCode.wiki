@@ -2,6 +2,7 @@
 [ByteByteGo](https://github.com/ByteByteGoHq/system-design-101?tab=readme-ov-file#rest-api-vs-graphql)
 
 ![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/127daa40-0c22-463d-bacc-6888c5f13ab9)
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/a9cf39ca-39c1-4f62-8e36-ac204a281c73)
 
 ## 1.  REST API
 Features:
@@ -98,3 +99,39 @@ Great for aggregating data from multiple sources and works well with rapidly evo
 However, it shifts complexity to the client side and can allow abusive queries if not properly safeguarded
 Caching strategies can be more complicated than REST.
 The best choice between REST and GraphQL depends on the specific requirements of the application and development team. GraphQL is a good fit for complex or frequently changing frontend needs, while REST suits applications where simple and consistent contracts are preferred.
+
+# 3. How to improve API performance?
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/9f3fa527-9122-4265-b8c8-86e9049f269c)
+
+* Pagination
+This is a common optimization when the size of the result is large. The results are streaming back to the client to improve the service responsiveness.
+
+* Asynchronous Logging
+Synchronous logging deals with the disk for every call and can slow down the system. Asynchronous logging sends logs to a lock-free buffer first and immediately returns. The logs will be flushed to the disk periodically. This significantly reduces the I/O overhead.
+
+* Caching
+We can store frequently accessed data into a cache. The client can query the cache first instead of visiting the database directly. If there is a cache miss, the client can query from the database. Caches like Redis store data in memory, so the data access is much faster than the database.
+
+* Payload Compression
+The requests and responses can be compressed using gzip etc so that the transmitted data size is much smaller. This speeds up the upload and download.
+
+* Connection Pool
+When accessing resources, we often need to load data from the database. Opening the closing db connections adds significant overhead. So we should connect to the db via a pool of open connections. The connection pool is responsible for managing the connection lifecycle.
+
+# 4. HTTP 1.0 -> HTTP 1.1 -> HTTP 2.0 -> HTTP 3.0 (QUIC)
+
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/c1411b78-ad7f-4d8c-b0d1-6a31cd70f726)
+
+- HTTP 1.0 was finalized and fully documented in 1996. Every request to the same server requires a separate TCP connection.
+
+- HTTP 1.1 was published in 1997. A TCP connection can be left open for reuse (persistent connection), but it doesn’t solve the HOL (head-of-line) blocking issue.
+
+- HOL blocking - when the number of allowed parallel requests in the browser is used up, subsequent requests need to wait for the former ones to complete.
+
+- HTTP 2.0 was published in 2015. It addresses HOL issue through request multiplexing, which eliminates HOL blocking at the application layer, but HOL still exists at the transport (TCP) layer.
+
+- As you can see in the diagram, HTTP 2.0 introduced the concept of HTTP “streams”: an abstraction that allows multiplexing different HTTP exchanges onto the same TCP connection. Each stream doesn’t need to be sent in order.
+
+- HTTP 3.0 first draft was published in 2020. It is the proposed successor to HTTP 2.0. It uses QUIC instead of TCP for the underlying transport protocol, thus removing HOL blocking in the transport layer.
+
+QUIC is based on UDP. It introduces streams as first-class citizens at the transport layer. QUIC streams share the same QUIC connection, so no additional handshakes and slow starts are required to create new ones, but QUIC streams are delivered independently such that in most cases packet loss affecting one stream doesn't affect others.
