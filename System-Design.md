@@ -134,4 +134,45 @@ When accessing resources, we often need to load data from the database. Opening 
 
 - HTTP 3.0 first draft was published in 2020. It is the proposed successor to HTTP 2.0. It uses QUIC instead of TCP for the underlying transport protocol, thus removing HOL blocking in the transport layer.
 
-QUIC is based on UDP. It introduces streams as first-class citizens at the transport layer. QUIC streams share the same QUIC connection, so no additional handshakes and slow starts are required to create new ones, but QUIC streams are delivered independently such that in most cases packet loss affecting one stream doesn't affect others.
+QUIC is based on UDP. It introduces streams as first-class citizens at the transport layer. QUIC streams share the same QUIC connection, so no additional handshakes and slow starts are required to create new ones, but QUIC streams are delivered independently, so in most cases, packet loss affecting one stream doesn't affect others.
+
+# 5. HTTP status codes
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/e3c738a6-b000-472b-ba5b-6b1a34446a0a)
+
+# 6. API gateway
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/f84a7929-9218-45ad-be78-58e38ede07f2)
+
+# 7. OSI Model
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/091c5482-45db-4e53-a867-b56a099b1b10)
+Step 1: When Device A sends data to Device B over the network via the HTTP protocol, it is first added an HTTP header at the application layer.
+
+Step 2: Then a TCP or a UDP header is added to the data. It is encapsulated into TCP segments at the transport layer. The header contains the source port, destination port, and sequence number.
+
+Step 3: The segments are then encapsulated with an IP header at the network layer. The IP header contains the source/destination IP addresses.
+
+Step 4: The IP datagram is added a MAC header at the data link layer, with source/destination MAC addresses.
+
+Step 5: The encapsulated frames are sent to the physical layer and sent over the network in binary bits.
+
+Steps 6-10: When Device B receives the bits from the network, it performs the de-encapsulation process, which is a reverse processing of the encapsulation process. The headers are removed layer by layer, and eventually, Device B can read the data.
+
+We need layers in the network model because each layer focuses on its own responsibilities. Each layer can rely on the headers for processing instructions and does not need to know the meaning of the data from the last layer.
+
+# 8. Why is Nginx called a “reverse” proxy?
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/102daab3-305c-48d2-a121-271daf060f0e)
+
+A forward proxy is a server that sits between user devices and the internet.
+
+A forward proxy is commonly used for:
+
+* Protecting clients
+* Circumventing browsing restrictions
+* Blocking access to certain content
+A reverse proxy is a server that accepts a request from the client, forwards the request to web servers, and returns the results to the client as if the proxy server had processed the request.
+
+A reverse proxy is good for:
+
+* Protecting servers
+* Load balancing
+* Caching static contents
+* Encrypting and decrypting SSL communications
