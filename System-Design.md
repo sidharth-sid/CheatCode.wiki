@@ -1,13 +1,13 @@
 # 1. API Protocols
-> REST API
-> WEBHOOKS
-> GRAPHQL
-> SOAP
-> gRPC
-> MQTT
-> SSE
-> AMQP
-> EDI
-> EDA
+1.  REST API
+2.  WEBHOOKS
+3.  GRAPHQL
+4.  SOAP
+5.  gRPC
+6.  MQTT
+7.  SSE
+8.  AMQP
+9.  EDI
+10. EDA
 
 
