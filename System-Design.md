@@ -140,7 +140,9 @@ When accessing resources, we often need to load data from the database. Opening 
 
 - HTTP 3.0 first draft was published in 2020. It is the proposed successor to HTTP 2.0. It uses QUIC instead of TCP for the underlying transport protocol, thus removing HOL blocking in the transport layer.
 
-QUIC is based on UDP. It introduces streams as first-class citizens at the transport layer. QUIC streams share the same QUIC connection, so no additional handshakes and slow starts are required to create new ones, but QUIC streams are delivered independently, so in most cases, packet loss affecting one stream doesn't affect others.
+QUIC is based on UDP. It introduces streams as first-class citizens at the transport layer. QUIC streams share the same QUIC connection, so no additional handshakes and slow starts are required to create new ones, but QUIC streams are delivered independently, so in most cases, packet loss affecting one stream doesn't affect others. This is how QUIC eliminates the head of line blocking at the transport layer.
+QUIC is designed for mobile heavy internet usage. People carrying smartphones constantly switch from one network to another
+as they move about their day. With TCP, the handoff of one connection from one network to another is sluggish .QUIC implements a concept called connection ID, which allows connections to move between IP addresses and network interfaces quickly and reliably.
 
 # 5. HTTP status codes
 ![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/e3c738a6-b000-472b-ba5b-6b1a34446a0a)
