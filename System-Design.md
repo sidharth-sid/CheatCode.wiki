@@ -43,6 +43,11 @@ Features:
  - define protocol buffers to define service methods and msg formats (encode and send data over wire)
  - low latency , high throughput, support for multiple languages 
 -  good choice for distributed systems in data centers
+ - language agnostic
+While gRPC could support other  encoding formats like JSON,  Protocol Buffers provide several advantages that  make it the encoding format of choice for gRPC. The structure of the data over the  wire is defined in a proto file. A gRPC service is also defined in a proto file by  specifying RPC method parameters and return types.The same tooling is used to generate gRPC  client and server code from the proto file.
+
+Cons 
+No browsers currently provide the level of control required over web requests  to support a gRPC client. It is possible to make gRPC calls from  a browser with the help of a proxy.
 ![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/b1b0e79e-dca9-401a-8f56-020e003543d2)
 Step 1: A REST call is made from the client. The request body is usually in JSON format.
 
