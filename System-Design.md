@@ -37,9 +37,10 @@ Features:
 ## 5.  gRPC
 RPC (Remote Procedure Call) is called “remote” because it enables communications between remote services when services are deployed to different servers under microservice architecture. 
 Features: 
+ - created by Google, 2016
  - build on HTTP 2
  - modern high performance protocol for comms b/w services
- - define protocol buffers to define service methods and msg formats
+ - define protocol buffers to define service methods and msg formats (encode and send data over wire)
  - low latency , high throughput, support for multiple languages 
 -  good choice for distributed systems in data centers
 ![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/b1b0e79e-dca9-401a-8f56-020e003543d2)
