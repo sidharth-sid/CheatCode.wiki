@@ -208,3 +208,25 @@ A reverse proxy is good for:
 * Load balancing
 * Caching static contents
 * Encrypting and decrypting SSL communications
+
+# 9. HTTPS TCP 
+
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/22c8d1db-91a7-465f-af11-8c809d77697c)
+How is the data encrypted and decrypted?
+
+Step 1 - The client (browser) and the server establish a TCP connection.
+
+Step 2 - The client sends a “client hello” to the server. The message contains a set of necessary encryption algorithms (cipher suites) and the latest TLS version it can support. The server responds with a “server hello” so the browser knows whether it can support the algorithms and TLS version.
+
+The server then sends the SSL certificate to the client. The certificate contains the public key, host name, expiry dates, etc. The client validates the certificate.
+
+Step 3 - After validating the SSL certificate, the client generates a session key and encrypts it using the public key. The server receives the encrypted session key and decrypts it with the private key.
+
+Step 4 - Now that both the client and the server hold the same session key (symmetric encryption), the encrypted data is transmitted in a secure bi-directional channel.
+
+Why does HTTPS switch to symmetric encryption during data transmission? There are two main reasons:
+* Security: The asymmetric encryption goes only one way. This means that if the server tries to send the encrypted data back to the client, anyone can decrypt the data using the public key.
+
+* Server resources: encryption is computationally expensive. The asymmetric encryption adds quite a lot of mathematical overhead. It is not suitable for data transmissions in long sessions.
+Here we  explained TLS 1.2 while the latest version is TLS 1.3 (2018). TLS 1.3 is supported on all major browsers. TLS 1.2 takes two network round trips to complete this is one of the major improvements of TLS 1.3 it optimizes the handshake to reduce the number of network round trips to one.
+In TLS 1.3 RSA is no longer supported as the a method for key exchange Diffie-Hellman is a more common way nowadays for exchanging session keys.It uses some advanced math involving large prime numbers to derive a share session key without ever transmitting a public key over the network
