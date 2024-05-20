@@ -146,6 +146,30 @@ as they move about their day. With TCP, the handoff of one connection from one n
 
 # 5. HTTP status codes
 ![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/e3c738a6-b000-472b-ba5b-6b1a34446a0a)
+200 OK means everything went  well on the server side.
+201 Created is another thumbs up,  for when something new was created. Example an API that adds user profiles.
+Ever send a DELETE request  to remove some user data? 204 means it worked, but  there’s no content to send back.
+
+A 401 Unauthorized means we’re missing the right  credentials (authentication token).
+Then we have 403 Forbidden. It’s like trying to access admin  features with a guest account.
+The 404 Not Found is the classic  - requested file ain’t there, Double check those routes and endpoints.
+429 Too Many Requests -  We’re sending requests too  fast and hitting rate limits.
+For busy APIs, we’ll need to adjust  by implementing retries with backoff.
+
+502 Bad Gateway hints at issues between  servers, like a proxy failing to get a response.
+Imagine you're using Nginx as a reverse  proxy and it can't get a valid response  from the application server, it  would then respond with a 502.
+This could be due to server overloads,  network glitches, or just misconfigurations.
+But 503 Service Unavailable means the server just can't handle requests right now, due  to maintenance or traffic overload.
+While both 502 and 503 hint at server issues, their origins differ: 502 is about  problematic communication between servers.
+503 is about the server's current state  and its inability to process requests.
+
+The 300s are redirection codes - the  web's helpful traffic controllers.
+301 Moved Permanently is a forwarding address,  with the Location header pointing  to the new permanent URL.
+302 Found is temporary - it points to a new  Location but the original URL still works.
+304 Not Modified is a cool efficiency play.The browser asks "has this changed since I  cached it?" 304 says "nope, you're good!"
+This mechanism saves bandwidth and time  by avoiding unnecessary re-downloads.
+
+101 Switching Protocols when  moving from HTTP to WebSocket.
 
 # 6. API gateway
 ![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/f84a7929-9218-45ad-be78-58e38ede07f2)
