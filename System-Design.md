@@ -256,3 +256,32 @@ We need to make sure the secret key is transmitted using HTTPS. The authenticato
 
 ### Can the 6-digit password be guessed by hackers?
 No. The password has 6 digits, so the generated password has 1 million potential combinations. Plus, the password changes every 30 seconds. If hackers want to guess the password in 30 seconds, they need to enter 30,000 combinations per second.
+
+# 11. JWT
+
+JSON Web Tokens, are a robust method for securely transmitting  information between parties as JSON objects.
+It's a lightweight data interchange format that's easy to read and write for humans  and simple for machines to parse and generate.
+JWTs have a structure  of three parts: the header, the payload, and the signature. Each section  is base64 encoded and separated by a period.The header typically consists of the token type, which is JWT, and the algorithm  being used, like HMAC SHA256 or RSA.
+The payload of a JWT is  where you store the claims. Claims are statements about an  entity, which is typically the  
+user with some additional data. There are  three types of claims: registered, public, and private. Registered claims are predefined,  like the issuer, expiration time, and subject.
+
+While JWT payloads can be encrypted using JSON Web Encryption (JWE), most implementations  use signed but not encrypted tokens.
+This means that while the data is encoded, it  is not encrypted and can be read if intercepted.
+That’s why sensitive information should  never travel in a JWT payload  unless it's encrypted first.
+
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/fc3df761-e32f-4cc4-96b4-43bce4c25836)
+
+There are two main types of signing algorithms:
+* Symmetric algorithms, like HMAC SHA256, use a shared secret key for  both signing and verification.
+* Asymmetric algorithms, such as RSA,  use a public/private key pair where the private key signs the token  and the public key verifies it.
+
+When choosing an algorithm, consider  your needs. Symmetric keys are quick and simple but the secret key must be  shared between parties ahead of time.Asymmetric keys allow verification of the creator  without sharing private keys but are slower.
+Signed JWTs provide authentication, authorization,  and secure information exchange. Upon login, the server creates a signed JWT with user  details and sends it back. The client uses this to access protected resources by  sending the token in the HTTP header.
+
+JWTs are commonly used in standards like OAuth2 and OpenID Connect for authentication and authorization.
+The payload is not encrypted by default so should  not contain highly sensitive data.
+Also, JWTs aren't ideal for managing user sessions  since they are stateless. Revoking  JWT access can be challenging.
+
+Some common vulnerabilities to be  aware of include token hijacking, where an attacker steals a  valid JWT to impersonate a user.JWTs also could be vulnerable to  cryptographic weaknesses if using  weak hashing algorithms. Automated brute force  attacks may try to crack token signatures.To mitigate risks when using JWTs, some best  practices to follow are: keeping JWT payloads compact with only the necessary user claims; using short token expiration times when possible; storing tokens securely and invalidating any  leaked tokens; and using strong signature algorithms .
+The pros are clear: JWTs are  self-contained, portable,  
+and don’t require server-side storage. On the  downside, JWTs can be vulnerable to theft, and if intercepted, can provide full  access to resources. The payload can also get quite large if too much information  is included, which can affect performance.
