@@ -1,4 +1,4 @@
-# [How Slack Built a Distributed Cron Execution System for Scale](https://blog.bytebytego.com/p/how-slack-built-a-distributed-cron)
+# 1. [How Slack Built a Distributed Cron Execution System for Scale](https://blog.bytebytego.com/p/how-slack-built-a-distributed-cron)
 
 Slack, a $28 billion company with 35+ million users, did a scale-up solution for its cron execution workflow that handles critical functionalities. Instead of moving to some other new-age solutions, they rebuilt their cron execution system from the ground up to run jobs reliably at their scale. lack faced challenges in maintaining the reliability of its notification system, which largely depended on cron jobs. Cron jobs are used to automate repetitive tasks. You can configure a cron job to ensure that specific scripts or commands run at predefined intervals without manual intervention.
 
@@ -43,3 +43,5 @@ Job Workers: Jobs are dispatched from Redis to job workers, which are nodes that
 ## Vitess Database Table for Job Tracking
 To boost the reliability of their cron execution service, Slack also employed a Vitess table for deduplication and job tracking.
 Vitess is a database clustering system for horizontal scaling of MySQL. It provides a scalable and highly available solution for managing large-scale data. This helps in the deduplication of scripts and Job Tracking and Monitoring
+
+# 2. [How Facebook served billions of requests per second Using Memcached](https://blog.bytebytego.com/p/how-facebook-served-billions-of-requests)
