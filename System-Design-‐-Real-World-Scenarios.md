@@ -44,4 +44,4 @@ Job Workers: Jobs are dispatched from Redis to job workers, which are nodes that
 To boost the reliability of their cron execution service, Slack also employed a Vitess table for deduplication and job tracking.
 Vitess is a database clustering system for horizontal scaling of MySQL. It provides a scalable and highly available solution for managing large-scale data. This helps in the deduplication of scripts and Job Tracking and Monitoring
 
-# 2. [How Facebook served billions of requests per second Using Memcached](https://blog.bytebytego.com/p/how-facebook-served-billions-of-requests)
+# 2. 
