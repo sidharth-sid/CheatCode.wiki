@@ -24,4 +24,5 @@ API server: exposes kubernetes to the external world, and also decides which to 
 Scheduler: responsible for scheduling the pod on to a node server when the API server says to do so
 etcd: key-value store, stores all the metadata and cluster information
 Controller manager: Replica set controller which does the scaling
-Cloud Control Manager: Utility for managing kubernetes based on the cloud provider example amazon EKS, azure AKS . On premise doesnt need this componenet
+Cloud Control Manager: Utility for managing kubernetes based on the cloud provider example amazon EKS, azure AKS . On premise doesnt need this component.
+
