@@ -13,9 +13,15 @@
 # Kubernetes Architecture
 
 Two Levels
-1. Control Plane: API server, etcd, scheduler, CCM
-2. Data Plane: Kubelet, Proxy, Container Runtime
+1. Control Plane(Master): API server, etcd, scheduler, CCM
+2. Data Plane (Worker): Kubelet, Proxy, Container Runtime 
 
 For an application to run in containers, we need a runtime. For example a Java Application needs a Java runtime. In docker we call such a container runtime as DockerShim. And in Kubernetes for container runtime, they can either use DockerShim, cri-o, or containerd.
 Kubelet: ensures that pod is running; on finding a faulty pod communicates the damage to another component 
-Kube-Proxy: used for networking, it allocates ip address for pods, default load balancing capabilities
+Kube-Proxy: used for networking, it allocates ip address for pods, default load balancing capabilities.
+
+API server: exposes kubernetes to the external world, and also decides which to which node pod has to deployed
+Scheduler: responsible for scheduling the pod on to a node server when the API server says to do so
+etcd: key-value store, stores all the metadata and cluster information
+Controller manager: Replica set controller which does the scaling
+Cloud Control Manager: Utility for managing kubernetes based on the cloud provider example amazon EKS, azure AKS . On premise doesnt need this componenet
