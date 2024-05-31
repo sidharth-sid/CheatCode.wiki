@@ -26,3 +26,27 @@ etcd: key-value store, stores all the metadata and cluster information
 Controller manager: Replica set controller which does the scaling
 Cloud Control Manager: Utility for managing kubernetes based on the cloud provider example amazon EKS, azure AKS . On premise doesnt need this component.
 
+# Pods
+Definition of how to run a container. In pod.yml, we will have scripts to run the container image like the port, memory, etc.
+So this abstracts the commands as specification in pod.yml. A pod can be single container or multiple containers.
+In Kuberenetes, we deal with YAML files as it is a declarative/standard enterprise approach, unlike Docker containers. So the YAML file contains docker commands in specification form like port, volume , network information
+
+## Why we put group of containers in one pod?
+As a sidecar or init container config. (service mesh). Suppose you have an application container which is dependent on other container example API gateway rules for load balancing. 
+They will have shared networking, shared storage, they can talk to each other localhost
+Pod is wrapper for container so pod will have the clusterip assigned by kube-proxy.
+
+# Kubectl
+command line for kubernetes
+
+# Kubernetes Deployment
+Pod can only run containers or multiple containers based on YAML.
+Pod cannot do auto healing or scaling capabilities. Deployment does this for Kuberenetes. Instead of deploying a pod if you deploy a deployment , it will create a deployment resource and also an intermediate resource called replica set (Kuberenetes controller), which actually creates the pod
+I deployment manifest YAML file we will say the replica count .
+As a replica set is a Kuberenetes controller, it always ensures there are two controllers, even if one container gets deleted or damaged.It maintains the desired state and actual state.
+
+# Kubernetes Service
+* Load Balancing
+* Service Discovery
+if there is no service in k8s, when we have auto scaling, new pods are created which will have anew ip address. So the IP addresses of pods are never constant or reliable to access the pod application. So what we implement is the Kubernetes service, which creates a service namespace through which the requests are directed to the respective pods using a Load balancer provided by the Kube-proxy.
+K8sservice does service discovery so whenever ip changes due to scaling or auto-healing, it tracks the change by looking the labels & selectors. labels are in deployment.yaml manifest.
