@@ -48,5 +48,6 @@ As a replica set is a Kuberenetes controller, it always ensures there are two co
 # Kubernetes Service
 * Load Balancing
 * Service Discovery
+* Expose the App to World
 if there is no service in k8s, when we have auto scaling, new pods are created which will have anew ip address. So the IP addresses of pods are never constant or reliable to access the pod application. So what we implement is the Kubernetes service, which creates a service namespace through which the requests are directed to the respective pods using a Load balancer provided by the Kube-proxy.
 K8sservice does service discovery so whenever ip changes due to scaling or auto-healing, it tracks the change by looking the labels & selectors. labels are in deployment.yaml manifest.
