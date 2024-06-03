@@ -52,6 +52,6 @@ As a replica set is a Kuberenetes controller, it always ensures there are two co
 if there is no service in k8s, when we have auto scaling, new pods are created which will have anew ip address. So the IP addresses of pods are never constant or reliable to access the pod application. So what we implement is the Kubernetes service, which creates a service namespace through which the requests are directed to the respective pods using a Load balancer provided by the Kube-proxy.
 K8sservice does service discovery, so whenever ip changes due to scaling or auto-healing, it tracks the change by looking the labels & selectors. labels are in deployment.yaml manifest.
 
-Cluster IP: Pods are accessible only within cluster.
-NodePort : Inside organization, people who have worker node ip address access or VPC access  
-Load Balancer: External world
+* Cluster IP: Pods are accessible only within cluster.
+* NodePort : Inside organization, people who have worker node ip address access or VPC access  
+* Load Balancer: External world
