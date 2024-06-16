@@ -1,4 +1,6 @@
-NestJS is a progressive Node.js framework that leverages TypeScript to build efficient and scalable server-side applications. It is heavily inspired by Angular's architecture, providing a modular and organized structure for developing applications. Here’s an explanation of the key components and architecture of NestJS:
+NestJS is a progressive Node.js framework that leverages TypeScript to build efficient and scalable server-side applications. It is heavily inspired by Angular's architecture, providing a modular and organized structure for developing applications. 
+Example repo: https://github.com/lujakob/nestjs-realworld-example-app
+Here’s an explanation of the key components and architecture of NestJS:
 
 Core Concepts and Architecture
 ## 1. Modules
