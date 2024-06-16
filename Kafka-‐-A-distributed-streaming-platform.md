@@ -121,12 +121,12 @@ Optimal Configuration
 E.g., with 3 brokers, consider having 3, 6, 9, 12, etc., partitions to keep the load balanced.
 Fault Tolerance:
 
-A replication factor of 2 or 3 is common for fault tolerance.
+* A replication factor of 2 or 3 is common for fault tolerance.
 With a replication factor of 3 and 3 brokers, each partition will have a leader and two replicas, ensuring high availability.
 Practical Scenario
 Imagine you have a Kafka cluster with 3 brokers:
 
-Replication Factor: 3 (each partition is replicated across all brokers)
+* Replication Factor: 3 (each partition is replicated across all brokers)
 Number of Partitions: 9
 Each partition is distributed across the brokers, with one broker being the leader for the partition and the other two acting as replicas. This configuration ensures balanced load and high availability.
 
