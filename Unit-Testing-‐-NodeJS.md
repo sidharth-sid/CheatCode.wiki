@@ -74,59 +74,58 @@ Mocha: A flexible and feature-rich JavaScript test framework running on Node.js.
 # Features Comparison
 ## 1. Setup and Configuration
 ### Jest:
-Zero Configuration: Jest works out of the box with minimal setup.
-Built-in Features: Comes with an assertion library, mocking capabilities, and a code coverage tool.
+* Zero Configuration: Jest works out of the box with minimal setup.
+* Built-in Features: Comes with an assertion library, mocking capabilities, and a code coverage tool.
 Installation:
-bash
 ```
 npm install --save-dev jest
 ```
 ### Mocha:
 
-Customizable: Requires additional setup for assertions (like Chai) and mocks (like Sinon).
-Flexible: Allows developers to tailor their test environment to specific needs.
+* Customizable: Requires additional setup for assertions (like Chai) and mocks (like Sinon).
+* Flexible: Allows developers to tailor their test environment to specific needs.
 Installation:
-bash
-Copy code
+```
 npm install --save-dev mocha chai sinon
+```
 ## 2. Test Runner and Execution
 ### Jest:
 
-Parallel Test Execution: Runs tests in parallel by default, which can significantly speed up the test suite.
-Watch Mode: Re-runs only tests related to changed files.
-Snapshot Testing: Supports snapshot testing for comparing large objects or UI components.
+* Parallel Test Execution: Runs tests in parallel by default, which can significantly speed up the test suite.
+* Watch Mode: Re-runs only tests related to changed files.
+* Snapshot Testing: Supports snapshot testing for comparing large objects or UI components.
 ### Mocha:
 
-Sequential Execution: Runs tests sequentially, which can be slower but provides more predictable results.
-Custom Reporters: Offers a wide variety of built-in and third-party reporters.
-Greater Control: Allows granular control over test execution and setup.
+* Sequential Execution: Runs tests sequentially, which can be slower but provides more predictable results.
+* Custom Reporters: Offers a wide variety of built-in and third-party reporters.
+* Greater Control: Allows granular control over test execution and setup.
 ## 3. Assertions and Mocks
 ### Jest:
 
-Built-in Assertions: Includes a comprehensive assertion library.
-Mocking: Built-in support for function and module mocking.
+* Built-in Assertions: Includes a comprehensive assertion library.
+* Mocking: Built-in support for function and module mocking.
 ### Mocha:
 
-Flexible Assertions: Typically used with Chai, which provides a wide range of assertions (should, expect, assert styles).
-Mocking: Often paired with Sinon for mocking, spying, and stubbing functions and objects.
+* Flexible Assertions: Typically used with Chai, which provides a wide range of assertions (should, expect, assert styles).
+* Mocking: Often paired with Sinon for mocking, spying, and stubbing functions and objects.
 ## 4. Code Coverage
 ### Jest:
 
-Integrated Coverage: Comes with built-in code coverage reporting.
-Easy to Use: Simple to generate and view coverage reports.
+* Integrated Coverage: Comes with built-in code coverage reporting.
+* Easy to Use: Simple to generate and view coverage reports.
 ### Mocha:
 
-Additional Tool Required: Typically uses nyc (Istanbul) for code coverage.
-Separate Setup: Requires additional configuration to set up coverage.
+* Additional Tool Required: Typically uses nyc (Istanbul) for code coverage.
+* Separate Setup: Requires additional configuration to set up coverage.
 ## 5. Community and Ecosystem
 ### Jest:
 
-Strong Community Support: Large community, extensive documentation, and a wealth of plugins and integrations.
-Focus on React: Preferred by React developers, but also widely used for Node.js applications.
+* Strong Community Support: Large community, extensive documentation, and a wealth of plugins and integrations.
+* Focus on React: Preferred by React developers, but also widely used for Node.js applications.
 ### Mocha:
 
-Long-standing: Has been around longer than Jest, with a mature and stable ecosystem.
-Highly Flexible: Preferred by developers who need more control over their testing setup.
+* Long-standing: Has been around longer than Jest, with a mature and stable ecosystem.
+* Highly Flexible: Preferred by developers who need more control over their testing setup.
 Example Test Cases
 Jest Example
 ```
