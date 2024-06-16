@@ -7,7 +7,7 @@ https://miro.medium.com/v2/resize:fit:720/format:webp/1*NKTKq2z6NC058p3hjIBGBA.p
 As you can see it is very similar to what we’ve discussed about messaging, but here we don’t have the Queue concept, instead, we have the concept of Topics.
 
 The Topic is a very specific type of data stream, it’s very similar to a Queue, it receives and delivers messages as well, but there are some concepts that we need to understand about topics.
-```
+`
 <html>
 <body>
 <!--StartFragment--><h3>Comparison</h3>
@@ -29,4 +29,4 @@ Use Cases | Real-time analytics, event sourcing, log aggregation | Decoupling mi
 <h3></h3><!--EndFragment-->
 </body>
 </html>
-```
+`
