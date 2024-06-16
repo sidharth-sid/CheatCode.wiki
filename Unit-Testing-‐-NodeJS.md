@@ -1,0 +1,4 @@
+# [Mocha.js](https://www.lambdatest.com/mocha-js)
+is a popular [JavaScript testing framework](https://www.lambdatest.com/blog/top-javascript-automation-testing-framework/) that runs on Node.js and in the browser. It provides a simple and flexible way to structure and run tests in various environments.
+
+Chai is an assertion library that can be paired with Mocha to provide a more natural and expressive way to write test assertions. Mocha and Chai make it easy to write and run unit tests for Node.js applications. You can learn more about testing NodeJS modules with Mocha through this [Mocha NodeJS tutorial](https://www.lambdatest.com/blog/mocha-nodejs-tutorial/).
