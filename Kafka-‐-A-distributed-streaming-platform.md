@@ -10,7 +10,7 @@ The Topic is a very specific type of data stream, it’s very similar to a Queue
 ```
 <html>
 <body>
-<!--StartFragment-->
+<!--StartFragment--><h3>Comparison</h3>
 Feature/Aspect | Kafka | AWS SQS
 -- | -- | --
 Type | Distributed streaming platform | Managed message queuing service
@@ -26,7 +26,7 @@ Cost | Depends on infrastructure and operational costs | Pay-as-you-go pricing, 
 Message Replayability | Yes, with offsets | No, once a message is processed, it's gone
 Use Cases | Real-time analytics, event sourcing, log aggregation | Decoupling microservices, background tasks, buffering
 
-<!--EndFragment-->
+<h3></h3><!--EndFragment-->
 </body>
 </html>
 ```
