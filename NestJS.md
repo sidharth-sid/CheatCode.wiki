@@ -170,73 +170,42 @@ NestJS provides a highly structured and organized approach to building server-si
 # ExpressJS vs NestJS 
 Both Express.js and NestJS are popular frameworks for building server-side applications with Node.js, but they cater to different needs and philosophies. Here’s a detailed comparison highlighting their differences:
 
-Overview
-Express.js:
+### Overview
+## Express.js:
+- A minimalistic, unopinionated web framework for Node.js.
+- Provides a robust set of features for web and mobile applications.
+- Allows developers to structure their applications as they see fit.
+- Often considered the de facto standard for building web servers with Node.js.
+- Unopinionated and Flexible: Offers great flexibility in structuring applications. Developers can choose their architecture and organization.
+- Middleware-based: Uses middleware functions to handle requests and responses, providing a clear and linear flow of processing.
+- Optional TypeScript Support: Can be used with TypeScript, but it requires additional setup and configuration.
+- JavaScript-centric: Primarily designed for JavaScript, with TypeScript support as an add-on.
+- Easier to Learn for Beginners: Simpler and more straightforward to get started with. Ideal for small to medium-sized projects.
+- Minimalistic: Less boilerplate code and fewer abstractions to understand.
+- Middleware Ecosystem: Rich ecosystem of middleware and plugins available through npm.
+- Extensibility: Highly extensible with third-party libraries and custom middleware.
+- Lightweight and Fast: Minimalistic design results in better performance in simple applications.
+- Direct Control: More control over the request/response cycle, which can be optimized for performance.
+- Small to Medium-sized Projects: Ideal for projects that require quick development and where a custom architecture is preferred.
+- Microservices: Suitable for building microservices where minimal overhead and simplicity are key.
 
-A minimalistic, unopinionated web framework for Node.js.
-Provides a robust set of features for web and mobile applications.
-Allows developers to structure their applications as they see fit.
-Often considered the de facto standard for building web servers with Node.js.
-NestJS:
-
-A progressive Node.js framework built on top of Express (or optionally Fastify).
-Provides an out-of-the-box application architecture inspired by Angular.
-Uses TypeScript by default but also supports JavaScript.
-Designed for building scalable and maintainable server-side applications with a strong emphasis on modularity.
-Architecture
-Express.js:
-
-Unopinionated and Flexible: Offers great flexibility in structuring applications. Developers can choose their architecture and organization.
-Middleware-based: Uses middleware functions to handle requests and responses, providing a clear and linear flow of processing.
-NestJS:
-
-Opinionated and Structured: Enforces a modular architecture inspired by Angular, which helps in organizing the codebase and managing complexity in larger applications.
-Dependency Injection (DI): Comes with a powerful DI system built-in, which promotes the use of services and improves testability.
-Built-in Decorators and Metadata: Utilizes decorators and metadata to provide a declarative syntax for routing, guards, interceptors, pipes, etc.
-TypeScript Support
-Express.js:
-
-Optional TypeScript Support: Can be used with TypeScript, but it requires additional setup and configuration.
-JavaScript-centric: Primarily designed for JavaScript, with TypeScript support as an add-on.
-NestJS:
-
-TypeScript-first: Designed with TypeScript in mind, offering out-of-the-box support.
-Strong Typing and Intellisense: Provides a better developer experience with strong typing, autocompletion, and other TypeScript features.
-Learning Curve
-Express.js:
-
-Easier to Learn for Beginners: Simpler and more straightforward to get started with. Ideal for small to medium-sized projects.
-Minimalistic: Less boilerplate code and fewer abstractions to understand.
-NestJS:
-
-Steeper Learning Curve: Requires understanding of TypeScript and additional concepts like dependency injection, modules, and decorators.
-More Boilerplate: Comes with more setup and a more complex initial setup process.
-Features and Extensibility
-Express.js:
-
-Middleware Ecosystem: Rich ecosystem of middleware and plugins available through npm.
-Extensibility: Highly extensible with third-party libraries and custom middleware.
-NestJS:
-
-Integrated Features: Provides many built-in features like validation, authentication, and GraphQL support.
-Module System: Encourages building reusable and easily maintainable modules.
-CLI: Powerful CLI for scaffolding and managing projects.
-Performance
-Express.js:
-
-Lightweight and Fast: Minimalistic design results in better performance in simple applications.
-Direct Control: More control over the request/response cycle, which can be optimized for performance.
-NestJS:
-
-Additional Abstractions: Introduces additional abstractions which may introduce slight overhead.
-Built on Express: Can use Fastify instead of Express for improved performance in certain scenarios.
-Use Cases
-Express.js:
-
-Small to Medium-sized Projects: Ideal for projects that require quick development and where a custom architecture is preferred.
-Microservices: Suitable for building microservices where minimal overhead and simplicity are key.
-NestJS:
-
-Large-scale Enterprise Applications are better suited for large applications requiring a structured and maintainable codebase.
-API-driven Applications: Ideal for building APIs with a clear and modular architecture.
-Applications Requiring Built-in Features: Beneficial for projects that can leverage its built-in features and integrations.
+##  NestJS:
+- A progressive Node.js framework built on top of Express (or optionally Fastify).
+- Provides an out-of-the-box application architecture inspired by Angular.
+- Uses TypeScript by default but also supports JavaScript.
+- Designed for building scalable and maintainable server-side applications with a strong emphasis on modularity.
+- Opinionated and Structured: Enforces a modular architecture inspired by Angular, which helps in organizing the codebase and managing complexity in larger applications.
+- Dependency Injection (DI): Comes with a powerful DI system built-in, which promotes the use of services and improves testability.
+- Built-in Decorators and Metadata: Utilizes decorators and metadata to provide a declarative syntax for routing, guards, interceptors, pipes, etc.
+- TypeScript-first: Designed with TypeScript in mind, offering out-of-the-box support.
+- Strong Typing and Intellisense: Provides a better developer experience with strong typing, autocompletion, and other TypeScript features.
+- Steeper Learning Curve: Requires understanding of TypeScript and additional concepts like dependency injection, modules, and decorators.
+- More Boilerplate: Comes with more setup and a more complex initial setup process.
+- Integrated Features: Provides many built-in features like validation, authentication, and GraphQL support.
+- Module System: Encourages building reusable and easily maintainable modules.
+- CLI: Powerful CLI for scaffolding and managing projects.
+- Additional Abstractions: Introduces additional abstractions which may introduce slight overhead.
+- Built on Express: Can use Fastify instead of Express for improved performance in certain scenarios.
+- Large-scale Enterprise Applications are better suited for large applications requiring a structured and maintainable codebase.
+- API-driven Applications: Ideal for building APIs with a clear and modular architecture.
+- Applications Requiring Built-in Features: Beneficial for projects that can leverage its built-in features and integrations.
