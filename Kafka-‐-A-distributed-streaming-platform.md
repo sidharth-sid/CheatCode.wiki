@@ -7,6 +7,80 @@ https://miro.medium.com/v2/resize:fit:720/format:webp/1*NKTKq2z6NC058p3hjIBGBA.p
 As you can see it is very similar to what we’ve discussed about messaging, but here we don’t have the Queue concept, instead, we have the concept of Topics.
 
 The Topic is a very specific type of data stream, it’s very similar to a Queue, it receives and delivers messages as well, but there are some concepts that we need to understand about topics.
+
+Apache Kafka is a distributed streaming platform that operates as a publish-subscribe messaging system, designed to handle high-throughput, low-latency data streams. Here’s an overview of Kafka’s architecture:
+
+Key Components
+Brokers:
+
+* Kafka runs as a cluster on one or more servers called brokers.
+* Each broker is identified by an integer ID and is responsible for maintaining a portion of the log’s partitions.
+* Brokers receive messages from producers, store them on disk, and serve them to consumers.
+Topics:
+
+* A topic is a category or feed name to which records are published.
+* Topics are split into partitions, and each partition is an ordered, immutable sequence of records.
+Partitions:
+
+* Each topic is divided into multiple partitions to allow parallel processing.
+* Partitions are the fundamental unit of scalability in Kafka.
+* Each partition is replicated across multiple brokers for fault tolerance.
+Producers:
+
+* Producers publish data to topics.
+* They send records to a specific topic and can control which partition within the topic the record is sent to.
+Consumers:
+
+* Consumers subscribe to one or more topics and process the feed of records.
+* Consumers belong to consumer groups, and each record is delivered to one consumer within the group.
+Consumer Groups:
+
+* Consumers are grouped together into consumer groups for scalability and fault tolerance.
+* Each partition in a topic is assigned to exactly one consumer within the same consumer group, allowing for load balancing.
+ZooKeeper:
+
+* Kafka uses Apache ZooKeeper for distributed coordination.
+* ZooKeeper manages and coordinates the Kafka brokers, maintains metadata about topics, partitions, and brokers, and handles leader election.
+
+Detailed Architecture
+1. Broker Cluster
+* Kafka brokers form a cluster, where each broker is responsible for a subset of partitions in the cluster.
+* Brokers communicate with each other to ensure high availability and durability of messages through replication.
+* If a broker fails, the partitions it hosts are reassigned to other brokers.
+2. Partitions and Replication
+* Each partition in a topic has one leader and zero or more followers.
+* The leader handles all read and write requests for the partition, while followers replicate the data.
+* If the leader fails, one of the followers is automatically promoted to be the new leader.
+* Replication ensures data durability and availability in case of broker failures.
+3. Producers and Message Delivery
+* Producers send data to Kafka topics.
+* They can distribute messages to partitions based on a key, which ensures all messages with the same key are sent to the same partition.
+* Producers can also use custom partitioning logic or rely on round-robin distribution.
+4. Consumers and Consumer Groups
+* Consumers read data from Kafka topics.
+* Each consumer in a group processes records from one or more partitions, ensuring that no two consumers in the same group process the same partition.
+* Kafka maintains the offset of each consumer group for each partition, which tracks the last consumed record.
+* Consumers can re-read records by resetting offsets.
+5. ZooKeeper Coordination
+* ZooKeeper keeps track of the status of Kafka brokers, topics, and partitions.
+* It manages metadata and coordinates leader elections for partitions.
+* ZooKeeper ensures that the cluster configuration is consistent across all brokers.
+* Data Flow in Kafka
+Producer to Broker:
+
+* Producers send records to a Kafka broker.
+* The broker appends the records to the appropriate partition log.
+Replication:
+
+* The leader broker for the partition replicates the records to follower brokers.
+* Followers confirm receipt, ensuring the records are durable.
+Broker to Consumer:
+
+* Consumers pull records from the leader broker of the partition.
+* The consumer’s offset is updated in ZooKeeper to keep track of the consumed records.
+
 ### Comparison
 
-Feature/Aspect | Kafka | AWS SQS -- | -- | -- Type | Distributed streaming platform | Managed message queuing service Architecture | Clustered with brokers and partitions | Managed service, single queue per service Message Model | Publish-Subscribe with topics and partitions | FIFO and standard queues Message Persistence | Durable storage with configurable retention | Short-term storage (default 4 days, up to 14 days) Throughput | High, suitable for millions of messages per second | Moderate, varies based on use case Scalability | Highly scalable with partitions and consumer groups | Automatically scales with usage Latency | Low-latency | Slightly higher latency compared to Kafka Integration | Integration with various data systems and stream processors (e.g., Kafka Streams, Flink) | Seamless integration with AWS ecosystem Management Overhead | Requires management of clusters and brokers | Fully managed, minimal operational overhead Cost | Depends on infrastructure and operational costs | Pay-as-you-go pricing, based on usage Message Replayability | Yes, with offsets | No, once a message is processed, it's gone Use Cases | Real-time analytics, event sourcing, log aggregation | Decoupling microservices, background tasks, buffering
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/8591b267-ce0d-439f-89ff-df3e4a72a793)
+
+
