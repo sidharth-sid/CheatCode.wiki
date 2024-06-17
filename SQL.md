@@ -1,3 +1,36 @@
+# Stored Procedure VS Functions
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/04899461-57a0-4d01-9248-f01734d523e4)
+```
+CREATE FUNCTION GetEmployeeAge(birth_date DATE) RETURNS INT
+BEGIN
+    DECLARE age INT;
+    SET age = TIMESTAMPDIFF(YEAR, birth_date, CURDATE());
+    RETURN age;
+END;
+```
+# Stored Procedure VS Views
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/c0365ee2-2adb-400a-ad90-9dd8ba04a687)
+```
+CREATE VIEW EmployeeDetails AS
+SELECT 
+    employees.id, 
+    employees.name, 
+    departments.department_name
+FROM 
+    employees
+JOIN 
+    departments ON employees.department_id = departments.id;
+```
+
+```
+CREATE PROCEDURE del_all(IN `userId` varchar(200))
+BEGIN
+    DELETE FROM neo_profile.profile WHERE user_id=userId;
+    DELETE FROM neo_profile.user WHERE user_id=userId;
+END 
+
+```
+
 # Tips & Tricks
 
 
