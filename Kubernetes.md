@@ -11,7 +11,7 @@
 4. Enterprise level container Orchestration Platform
 
 # Kubernetes Architecture
-https://media.licdn.com/dms/image/D4E22AQF72k_FdedzEA/feedshare-shrink_800/0/1718286569361?e=1721260800&v=beta&t=pMhXmJ_06bweOecnfPCed9uUP80HhsvX5nC8TqKr-Wk
+![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/21c69f9d-4ee5-45ab-851c-3dd15c1a7336)
 Two Levels
 1. Control Plane(Master): API server, etcd, scheduler, CCM
 2. Data Plane (Worker): Kubelet, Proxy, Container Runtime 
