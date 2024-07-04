@@ -1,6 +1,8 @@
 # 1. API Protocols
 [ByteByteGo](https://github.com/ByteByteGoHq/system-design-101?tab=readme-ov-file#rest-api-vs-graphql)
 
+https://assets.bytebytego.com/ByteByteGo-Big-Archive-System-Design-2023.pdf
+
 ![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/127daa40-0c22-463d-bacc-6888c5f13ab9)
 ![image](https://github.com/sidharth-sid/CheatCode/assets/43243364/a9cf39ca-39c1-4f62-8e36-ac204a281c73)
 
